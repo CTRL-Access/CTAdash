@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources — CTRL+Access Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #004E27;
+    --green: #449B46;
+    --pink: #D91B5D;
+    --gold: #D8A928;
+    --blue: #214BA6;
+    --red: #C82026;
+    --card: #E7E9EB;
+    --dark: #2E2E2E;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--forest);
+    color: var(--dark);
+    font-family: 'Roboto Slab', serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; }
+
+  /* Accent bar */
+  .accent-bar {
+    width: 100%;
+    height: 8px;
+    background: #449B46;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+
+  /* Nav */
+  nav {
+    background: #2E2E2E;
+    position: sticky;
+    top: 8px;
+    z-index: 999;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--white);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Roboto Slab', serif;
+    font-size: 0.78rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: #449B46; }
+  .nav-links a.active {
+    font-weight: 700;
+    border-bottom: 2px solid #449B46;
+    color: var(--white);
+  }
+
+  /* Page wrapper */
+  .page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 40px 60px;
+    flex: 1;
+  }
+
+  /* Page heading */
+  .page-heading {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--pink);
+    border-bottom: 2px solid var(--pink);
+    padding-bottom: 10px;
+    margin-bottom: 32px;
+  }
+
+  /* Section header */
+  .section-header {
+    color: var(--pink);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--pink);
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+  }
+
+  /* Grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    color: var(--dark);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .card-subtitle {
+    font-size: 0.82rem;
+    color: #555;
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+  .card-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--dark);
+    margin-top: 8px;
+    margin-bottom: 2px;
+  }
+  .card-note {
+    font-size: 0.78rem;
+    color: #555;
+    margin-top: 6px;
+  }
+  .card p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* Gold buttons */
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 8px 18px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin: 4px 4px 4px 0;
+    font-size: 0.88rem;
+    transition: opacity 0.2s;
+  }
+  .btn-gold:hover { opacity: 0.85; }
+
+  /* QR placeholder */
+  .qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 20px;
+  }
+  .qr-placeholder {
+    width: 120px;
+    height: 120px;
+    background: #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.75rem;
+    font-family: 'Roboto Slab', serif;
+  }
+  .qr-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: center;
+    color: var(--dark);
+  }
+  .qr-url {
+    font-size: 0.72rem;
+    color: #666;
+    text-align: center;
+  }
+
+  /* QR note */
+  .qr-note {
+    grid-column: 1 / -1;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #ccc;
+    margin-top: -8px;
+  }
+
+  /* Contact card specifics */
+  .contact-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 2px;
+  }
+  .contact-role {
+    font-size: 0.82rem;
+    color: #555;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .contact-row {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .contact-row a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .contact-row a:hover { text-decoration: underline; }
+
+  /* Footer */
+  footer {
+    background: #2E2E2E;
+    color: var(--white);
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    font-family: 'Roboto Slab', serif;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .footer-right { text-align: right; color: #aaa; }
+</style>
+</head>
+<body>
+
+<div class="accent-bar"></div>
+
+<nav>
+  <a class="nav-logo" href="01-overview.html">CTRL+Access</a>
+  <div class="nav-links">
+    <a href="01-overview.html">Overview</a>
+    <a href="02-volunteers.html">Volunteers</a>
+    <a href="03-device-library.html">Device Library</a>
+    <a href="04-qa-operations.html">QA &amp; Operations</a>
+    <a href="05-budget.html">Budget</a>
+    <a href="06-sponsorship.html">Sponsorship</a>
+    <a href="07-resources.html" class="active">Resources</a>
+    <a href="08-printables.html">Printables</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <h1 class="page-heading">Resources</h1>
+
+  <div class="card-grid">
+
+    <!-- Card 1: monday.com Docs -->
+    <div class="card">
+      <div class="card-title">monday.com Docs</div>
+      <div class="card-subtitle">CTRL+Access project documentation</div>
+      <div>
+        <a class="btn-gold" href="https://ctrl-access-diyode.monday.com/docs/18422463173" target="_blank" rel="noopener">Overview Doc</a>
+        <a class="btn-gold" href="https://ctrl-access-diyode.monday.com/docs/18422604725" target="_blank" rel="noopener">Operations Manual</a>
+        <a class="btn-gold" href="https://ctrl-access-diyode.monday.com/docs/18422035517" target="_blank" rel="noopener">Project Brief</a>
+        <a class="btn-gold" href="https://ctrl-access-diyode.monday.com/docs/18422605946" target="_blank" rel="noopener">Volunteer Handbook</a>
+        <a class="btn-gold" href="https://ctrl-access-diyode.monday.com/docs/18422687043" target="_blank" rel="noopener">Brand Guidelines</a>
+        <a class="btn-gold" href="https://ctrl-access-diyode.monday.com/docs/18422687147" target="_blank" rel="noopener">Sponsorship Package</a>
+      </div>
+    </div>
+
+    <!-- Card 2: GitHub -->
+    <div class="card">
+      <div class="card-title">GitHub</div>
+      <div class="card-subtitle">Source code and STL files</div>
+      <div class="card-label">CTRL+Access Repository</div>
+      <div>
+        <a class="btn-gold" href="https://github.com/kaitsulliv-svg/CTRL-Access" target="_blank" rel="noopener">CTRL-Access Repo</a>
+      </div>
+      <div class="card-label">Makers Making Change</div>
+      <div>
+        <a class="btn-gold" href="https://github.com/makersmakingchange" target="_blank" rel="noopener">MMC GitHub Org</a>
+      </div>
+      <p class="card-note">All device STL files and build documentation are hosted on GitHub.</p>
+    </div>
+
+    <!-- Card 3: Makers Making Change -->
+    <div class="card">
+      <div class="card-title">Makers Making Change</div>
+      <div class="card-subtitle">Our funding and device library partner</div>
+      <p>Makers Making Change (MMC) is a program of the Neil Squire Society that connects makers with people who need assistive devices. CTRL+Access is a Clubs That Care chapter funded by MMC.</p>
+      <div>
+        <a class="btn-gold" href="https://www.makersmakingchange.com" target="_blank" rel="noopener">Visit MMC Website</a>
+        <a class="btn-gold" href="https://www.makersmakingchange.com/s/product" target="_blank" rel="noopener">Device Library</a>
+      </div>
+    </div>
+
+    <!-- Card 4: QR — Sponsor Us -->
+    <div class="card qr-card">
+      <div class="qr-placeholder">QR Code</div>
+      <div class="qr-label">Sponsor Us</div>
+      <div class="qr-url">ctrlaccess.ca/sponsor</div>
+    </div>
+
+    <!-- Card 5: QR — GitHub Repo -->
+    <div class="card qr-card">
+      <div class="qr-placeholder">QR Code</div>
+      <div class="qr-label">GitHub Repo</div>
+      <div class="qr-url">github.com/kaitsulliv-svg/CTRL-Access</div>
+    </div>
+
+    <!-- Card 6: QR — Volunteer Sign-Up -->
+    <div class="card qr-card">
+      <div class="qr-placeholder">QR Code</div>
+      <div class="qr-label">Volunteer Sign-Up</div>
+      <div class="qr-url">ctrlaccess.ca/volunteer</div>
+    </div>
+
+    <!-- Card 7: QR — MMC Device Library -->
+    <div class="card qr-card">
+      <div class="qr-placeholder">QR Code</div>
+      <div class="qr-label">MMC Device Library</div>
+      <div class="qr-url">makersmakingchange.com/s/product</div>
+    </div>
+
+    <!-- QR note spans full row -->
+    <p class="qr-note">&#42; QR codes will be generated and inserted here. Print and post at DIYode for easy access.</p>
+
+    <!-- Card 8: Contact -->
+    <div class="card">
+      <div class="card-title">Contact</div>
+      <div class="card-subtitle">Get in touch with the project lead</div>
+      <div class="contact-name">Kait Sullivan</div>
+      <div class="contact-role">Project Lead, CTRL+Access</div>
+      <div class="contact-row">📧 <a href="mailto:kait@diyode.com">kait@diyode.com</a></div>
+      <div class="contact-row">🌐 <a href="https://diyode.com" target="_blank" rel="noopener">diyode.com</a></div>
+      <div class="contact-row">📍 DIYode Community Workshop, Guelph, Ontario</div>
+      <p class="card-note">For volunteer inquiries, device requests, or sponsorship discussions.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">
+    CTRL+Access @ DIYode &nbsp;|&nbsp; Guelph, Ontario &nbsp;|&nbsp;
+    <a href="mailto:kait@diyode.com">kait@diyode.com</a> &nbsp;|&nbsp;
+    <a href="https://diyode.com" target="_blank" rel="noopener">diyode.com</a>
+  </div>
+  <div class="footer-right">
+    Supported by Makers Making Change · Clubs That Care
+  </div>
+</footer>
+
+</body>
+</html>

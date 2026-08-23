@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTRL+Access Project Hub | DIYode Community Workshop</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0f0f0f;
+    color: #e8e8e8;
+    line-height: 1.6;
+  }
+  a { color: #4fc3f7; text-decoration: none; }
+  a:hover { text-decoration: underline; color: #81d4fa; }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid #222; }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a2e44 50%, #0d1b2a 100%);
+    border-bottom: 3px solid #4fc3f7;
+    padding: 56px 0 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(79,195,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(79,195,247,0.15);
+    border: 1px solid rgba(79,195,247,0.4);
+    color: #4fc3f7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header-title {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .header-title span { color: #4fc3f7; }
+  .header-tagline {
+    font-size: 1.15rem;
+    color: #a0c4d8;
+    max-width: 560px;
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    color: #c8dce8;
+  }
+  .meta-pill strong { color: #fff; }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #4fc3f7;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    color: #8a9baa;
+    font-size: 0.95rem;
+    max-width: 600px;
+    margin-bottom: 36px;
+  }
+
+  /* ===== OVERVIEW GRID ===== */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .overview-card {
+    background: #161f2a;
+    border: 1px solid #1e2e3e;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .overview-card .oc-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+  .overview-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .overview-card p {
+    font-size: 0.88rem;
+    color: #8a9baa;
+    line-height: 1.55;
+  }
+
+  /* ===== BUDGET TRACKER ===== */
+  .budget-section { background: #0a1520; }
+  .budget-bar-wrap {
+    background: #1a2535;
+    border-radius: 8px;
+    height: 18px;
+    overflow: hidden;
+    margin: 20px 0 10px;
+  }
+  .budget-bar-fill {
+    height: 100%;
+    width: 59.7%;
+    background: linear-gradient(90deg, #4fc3f7, #0288d1);
+    border-radius: 8px;
+    transition: width 0.6s ease;
+  }
+  .budget-bar-label {
+    font-size: 0.78rem;
+    color: #5a7a8a;
+    text-align: right;
+    margin-bottom: 28px;
+  }
+  .budget-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .bstat {
+    background: #161f2a;
+    border: 1px solid #1e2e3e;
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .bstat .bval {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .bstat .bval.spent { color: #ef9a9a; }
+  .bstat .bval.remaining { color: #a5d6a7; }
+  .bstat .blabel {
+    font-size: 0.75rem;
+    color: #5a7a8a;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ===== RESOURCE GALLERY ===== */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .resource-card {
+    background: #161f2a;
+    border: 1px solid #1e2e3e;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .resource-card:hover {
+    border-color: #4fc3f7;
+    transform: translateY(-2px);
+  }
+  .rc-type {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4fc3f7;
+    margin-bottom: 8px;
+  }
+  .rc-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .rc-desc {
+    font-size: 0.84rem;
+    color: #7a8e9a;
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: 18px;
+  }
+  .rc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(79,195,247,0.1);
+    border: 1px solid rgba(79,195,247,0.3);
+    color: #4fc3f7;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .rc-link:hover {
+    background: rgba(79,195,247,0.2);
+    text-decoration: none;
+    color: #81d4fa;
+  }
+
+  /* ===== TEAM ===== */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .team-card {
+    background: #161f2a;
+    border: 1px solid #1e2e3e;
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .team-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0288d1, #4fc3f7);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 auto 14px;
+  }
+  .team-name { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .team-role { font-size: 0.82rem; color: #4fc3f7; font-weight: 600; margin-bottom: 8px; }
+  .team-org { font-size: 0.8rem; color: #5a7a8a; }
+
+  /* ===== GITHUB SECTION ===== */
+  .github-box {
+    background: #161f2a;
+    border: 1px solid #1e2e3e;
+    border-radius: 12px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .github-icon {
+    font-size: 2.8rem;
+    flex-shrink: 0;
+  }
+  .github-text h3 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .github-text p { font-size: 0.88rem; color: #7a8e9a; margin-bottom: 14px; }
+  .btn-primary {
+    display: inline-block;
+    background: #4fc3f7;
+    color: #0a1520;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 10px 20px;
+    border-radius: 7px;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #81d4fa; text-decoration: none; color: #0a1520; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #080e14;
+    border-top: 1px solid #1a2535;
+    padding: 36px 0;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .footer-logo span { color: #4fc3f7; }
+  .footer-sub { font-size: 0.8rem; color: #3a5060; margin-bottom: 16px; }
+  .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.8rem; color: #4a6070; }
+  .footer-links a:hover { color: #4fc3f7; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .budget-stats { grid-template-columns: 1fr; }
+    .github-box { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container">
+    <div class="header-badge">Community Assistive Technology Program</div>
+    <h1 class="header-title"><span>CTRL+</span>Access</h1>
+    <p class="header-tagline">Building accessible assistive technology for people with disabilities, powered by community makers at DIYode Community Workshop in Guelph, Ontario.</p>
+    <div class="header-meta">
+      <span class="meta-pill"><strong>Funder:</strong> Makers Making Change (MMC)</span>
+      <span class="meta-pill"><strong>Grant:</strong> $3,000 CAD Micro-Grant</span>
+      <span class="meta-pill"><strong>Location:</strong> Guelph, Ontario</span>
+      <span class="meta-pill"><strong>Lead:</strong> Kait Sullivan</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== BUDGET TRACKER ===== -->
+<section class="budget-section">
+  <div class="container">
+    <div class="section-label">Grant Budget</div>
+    <h2 class="section-title">Budget Tracker</h2>
+    <p class="section-sub">MMC Micro-Grant: $3,000 CAD total. Tracking spend against approved grant budget.</p>
+    <div class="budget-bar-wrap">
+      <div class="budget-bar-fill"></div>
+    </div>
+    <div class="budget-bar-label">59.7% of grant budget used</div>
+    <div class="budget-stats">
+      <div class="bstat">
+        <div class="bval">$3,000</div>
+        <div class="blabel">Total Grant (CAD)</div>
+      </div>
+      <div class="bstat">
+        <div class="bval spent">$1,791.12</div>
+        <div class="blabel">Spent to Date</div>
+      </div>
+      <div class="bstat">
+        <div class="bval remaining">$1,208.88</div>
+        <div class="blabel">Remaining</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESOURCE GALLERY ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Program Documents</div>
+    <h2 class="section-title">Resource Gallery</h2>
+    <p class="section-sub">All program documents are hosted on GitHub. Click any card to view or download the file.</p>
+    <div class="resource-grid">
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Volunteer</div>
+        <div class="rc-title">Volunteer Handbook</div>
+        <p class="rc-desc">Complete onboarding guide for CTRL+Access volunteers. Covers program overview, build procedures, safety, and expectations.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/CTRL_ACCESS%20___%20Volunteer%20Handbook.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Grant</div>
+        <div class="rc-title">Grant Makerspace Manual</div>
+        <p class="rc-desc">MMC-specific manual for running a Makers Making Change build program inside a makerspace. Covers compliance and reporting.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/CTRL_ACCESS%20___%20Grant%20Makerspace%20Manual.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Grant</div>
+        <div class="rc-title">Grant Oversight</div>
+        <p class="rc-desc">Internal grant oversight documentation. Tracks deliverables, milestones, and accountability requirements tied to the MMC micro-grant.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/Grant%20Oversight.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Sponsorship</div>
+        <div class="rc-title">Sponsor Pitch Kit</div>
+        <p class="rc-desc">Outreach package for potential sponsors and community partners. Includes program overview, impact metrics, and sponsorship tiers.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/CTRL_ACCESS%20___%20Sponsor%20Pitch%20Kit.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Planning</div>
+        <div class="rc-title">Worksheet Packet</div>
+        <p class="rc-desc">Working worksheets for program planning, device tracking, volunteer coordination, and grant deliverable management.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/CTRL_ACCESS%20___%20Worksheet%20Packet.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Operations</div>
+        <div class="rc-title">Operations Manual</div>
+        <p class="rc-desc">Day-to-day operations guide for running CTRL+Access. Covers intake, build sessions, device handoff, and program administration.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/CTRL_ACCESS%20___%20Operations%20Manual.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Governance</div>
+        <div class="rc-title">Club Leader Commitment Letter</div>
+        <p class="rc-desc">Signed commitment letter from Kait Sullivan as Club Leader, submitted to Makers Making Change as part of the grant agreement.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/Club%20Leader%20Commitment%20Letter_Kait_Sullivan.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Branding</div>
+        <div class="rc-title">DIYode Style Guide</div>
+        <p class="rc-desc">Official brand style guide for DIYode Community Workshop. Covers logo usage, typography, colour palette, and visual identity standards.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/Diyode%20Community%20Workshop%20Style%20Guide%2028-03-2026-compressed.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">PDF - Operations</div>
+        <div class="rc-title">Operations Workbook</div>
+        <p class="rc-desc">Comprehensive operations workbook consolidating program processes, checklists, and reference materials into a single working document.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/CTRL%2BACCESS%20Operations%20Workbook.pdf" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-type">Markdown - Volunteer</div>
+        <div class="rc-title">Volunteer Handbook v2</div>
+        <p class="rc-desc">Updated Markdown version of the Volunteer Handbook. Formatted for easy editing and version control on GitHub.</p>
+        <a class="rc-link" href="https://github.com/kaitsulliv-svg/CTRL-Access/blob/main/docs/resources/CTRL%2BACCESS%20-%20Volunteer%20Handbook%20(1).md" target="_blank" rel="noopener">View File &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Project Team</div>
+    <h2 class="section-title">Who's Behind It</h2>
+    <p class="section-sub">CTRL+Access is led by a dedicated team at DIYode Community Workshop.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">KS</div>
+        <div class="team-name">Kait Sullivan</div>
+        <div class="team-role">Project Lead</div>
+        <div class="team-org">DIYode Community Workshop</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GITHUB ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Source Code and Docs</div>
+    <h2 class="section-title">GitHub Repository</h2>
+    <p class="section-sub">All program documentation, device files, and project assets are version-controlled on GitHub.</p>
+    <div class="github-box">
+      <div class="github-icon">&#128196;</div>
+      <div class="github-text">
+        <h3>kaitsulliv-svg / CTRL-Access</h3>
+        <p>Open-source repository for the CTRL+Access program. Contains all documentation, resource files, device specs, and program materials. Public and freely accessible.</p>
+        <a class="btn-primary" href="https://github.com/kaitsulliv-svg/CTRL-Access" target="_blank" rel="noopener">Open on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT OVERVIEW ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">About the Project</div>
+    <h2 class="section-title">What is CTRL+Access?</h2>
+    <p class="section-sub">A community-run program that designs, builds, and distributes open-source assistive technology devices to people who need them, at no cost.</p>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="oc-icon">🎯</div>
+        <h3>Mission</h3>
+        <p>Remove cost and access barriers to assistive technology by leveraging the skills and tools of a community makerspace. Every device is built by volunteers and given freely to recipients.</p>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon">👥</div>
+        <h3>Who It Serves</h3>
+        <p>Individuals with physical disabilities who need custom input devices, switches, or adaptive controllers. Referrals come through occupational therapists, community partners, and direct requests.</p>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon">🏠</div>
+        <h3>Where It Lives</h3>
+        <p>Based at DIYode Community Workshop in Guelph, Ontario. DIYode is a member-run makerspace with tools, equipment, and a community of skilled volunteers ready to build.</p>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon">🔧</div>
+        <h3>How It Works</h3>
+        <p>Volunteers are trained to build MMC-approved open-source devices. Completed devices are catalogued, tested, and matched to recipients through a community partner device library.</p>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon">📋</div>
+        <h3>Grant Scope</h3>
+        <p>The MMC micro-grant funds materials, tools, and program infrastructure for the first cohort of devices. The goal is to establish a repeatable, self-sustaining build program at DIYode.</p>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon">🌱</div>
+        <h3>Long-Term Vision</h3>
+        <p>Grow into a fully volunteer-run program with ongoing sponsorship, a trained volunteer roster, and a device library that serves the broader Guelph and Wellington County region.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-logo"><span>DIYode</span> Community Workshop</div>
+    <div class="footer-sub">Guelph, Ontario &nbsp;|&nbsp; Member-run makerspace &nbsp;|&nbsp; diyode.com</div>
+    <div class="footer-links">
+      <a href="https://github.com/kaitsulliv-svg/CTRL-Access" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://www.makersmakingchange.com" target="_blank" rel="noopener">Makers Making Change</a>
+    </div>
+    <div style="margin-top:20px; font-size:0.72rem; color:#2a3a48;">
+      CTRL+Access is a community program at DIYode Community Workshop, funded by a Makers Making Change micro-grant. All documents are open-source.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

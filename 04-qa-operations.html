@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA &amp; Operations — CTRL+Access Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #004E27; --green: #449B46; --pink: #D91B5D;
+  --gold: #D8A928; --blue: #214BA6; --red: #C82026;
+  --card: #E7E9EB; --dark: #2E2E2E; --white: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background: var(--forest); color: var(--dark); font-family: 'Roboto Slab', serif; margin: 0; padding: 0; }
+h1,h2,h3,h4 { font-family: 'Nunito', sans-serif; }
+.accent-bar { height: 8px; background: var(--green); width: 100%; position: fixed; top: 0; left: 0; z-index: 1000; }
+nav { background: var(--dark); position: sticky; top: 8px; z-index: 999; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 56px; }
+.nav-logo { font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--white); font-size: 1.25rem; text-decoration: none; white-space: nowrap; }
+.nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.nav-links a { color: var(--white); text-decoration: none; font-family: 'Roboto Slab', serif; font-size: 0.82rem; padding-bottom: 3px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.nav-links a:hover { border-bottom-color: var(--green); }
+.nav-links a.active { border-bottom: 2px solid var(--green); font-weight: 700; }
+.wrapper { max-width: 1200px; margin: 0 auto; padding: 30px 40px 60px; margin-top: 8px; }
+.page-heading { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 2.2rem; color: var(--pink); border-bottom: 2px solid var(--pink); padding-bottom: 6px; margin-bottom: 36px; }
+.section-header { color: var(--pink); font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.4rem; border-bottom: 2px solid var(--pink); padding-bottom: 6px; margin: 40px 0 18px; }
+.card { background: var(--card); border-radius: 12px; padding: 20px; color: var(--dark); margin-bottom: 24px; transition: background 0.4s; }
+.card.complete { background: #d4edda; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-bottom: 20px; }
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-group label { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem; }
+.field-group input[type="text"], .field-group input[type="date"] { padding: 7px 10px; border: 1px solid #bbb; border-radius: 6px; font-family: 'Roboto Slab', serif; font-size: 0.9rem; background: #fff; }
+.sub-header { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--pink); margin: 18px 0 10px; display: flex; align-items: center; gap: 12px; }
+.badge { display: inline-block; padding: 3px 14px; border-radius: 20px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.85rem; color: #fff; }
+.badge.pass { background: #28a745; }
+.badge.fail { background: var(--red); }
+.badge-overall { display: inline-block; padding: 8px 28px; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.15rem; color: #fff; margin: 18px 0 10px; }
+.badge-overall.pass { background: #28a745; }
+.badge-overall.fail { background: var(--red); }
+.check-list { list-style: none; padding: 0; margin: 0 0 8px; }
+.check-list li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 0.93rem; border-bottom: 1px solid #d0d0d0; }
+.check-list li:last-child { border-bottom: none; }
+.check-list input[type="checkbox"] { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+.signoff { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 18px; padding-top: 14px; border-top: 1px solid #bbb; }
+.signoff .field-group { flex: 1 1 180px; }
+.complete-msg { font-family: 'Nunito', sans-serif; font-weight: 800; color: #155724; font-size: 1rem; display: none; }
+.card.complete .complete-msg { display: inline; }
+.fail-note { color: var(--red); font-weight: 700; font-size: 0.9rem; margin-top: 10px; }
+.btn-gold { background: var(--gold); color: var(--dark); font-family: 'Nunito', sans-serif; font-weight: 700; border-radius: 8px; padding: 8px 18px; border: none; cursor: pointer; font-size: 0.95rem; }
+.btn-gold:hover { background: #c49a20; }
+.btn-dark { background: var(--dark); color: var(--white); font-family: 'Nunito', sans-serif; font-weight: 700; border-radius: 8px; padding: 8px 18px; border: none; cursor: pointer; font-size: 0.95rem; }
+.btn-dark:hover { background: #444; }
+.btn-red { background: var(--red); color: var(--white); font-family: 'Nunito', sans-serif; font-weight: 700; border-radius: 8px; padding: 8px 18px; border: none; cursor: pointer; font-size: 0.95rem; }
+.btn-red:hover { background: #a01a1e; }
+.btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th { background: var(--forest); color: var(--white); font-family: 'Nunito', sans-serif; font-weight: 700; padding: 10px; text-align: left; font-size: 0.9rem; }
+td { padding: 8px; border-bottom: 1px solid #ccc; font-size: 0.88rem; vertical-align: middle; }
+tr:hover td { background: #f0f0f0; }
+td[contenteditable="true"] { outline: none; min-width: 60px; }
+td[contenteditable="true"]:focus { background: #fffde7; outline: 1px solid var(--gold); }
+td.cc { text-align: center; }
+.note-italic { font-style: italic; color: #555; font-size: 0.9rem; margin-bottom: 12px; }
+footer { background: var(--dark); color: var(--white); padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.footer-right { text-align: right; color: #ccc; font-size: 0.82rem; }
+@media (max-width: 768px) {
+  nav { padding: 10px 16px; height: auto; flex-wrap: wrap; gap: 8px; }
+  .wrapper { padding: 20px 16px 40px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+  .footer-right { text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="accent-bar"></div>
+<nav>
+  <a class="nav-logo" href="01-overview.html">CTRL+Access</a>
+  <div class="nav-links">
+    <a href="01-overview.html">Overview</a>
+    <a href="02-volunteers.html">Volunteers</a>
+    <a href="03-device-library.html">Device Library</a>
+    <a href="04-qa-operations.html" class="active">QA &amp; Operations</a>
+    <a href="05-budget.html">Budget</a>
+    <a href="06-sponsorship.html">Sponsorship</a>
+    <a href="07-resources.html">Resources</a>
+    <a href="08-printables.html">Printables</a>
+  </div>
+</nav>
+<div class="wrapper">
+  <div class="page-heading">QA &amp; Operations</div>
+  <!-- SECTION 1: Device QA Checklist -->
+  <div class="section-header">Device QA Checklist</div>
+  <div class="card" id="qa-card">
+    <div class="grid-2">
+      <div class="field-group"><label for="device-type">Device Type / Model</label><input type="text" id="device-type" placeholder="e.g. Jellybean Switch"></div>
+      <div class="field-group"><label for="builder-name">Builder Name</label><input type="text" id="builder-name" placeholder="Full name"></div>
+      <div class="field-group"><label for="serial-num">Serial / Tracking #</label><input type="text" id="serial-num" placeholder="e.g. CA-2026-001"></div>
+      <div class="field-group"><label for="qa-inspector">QA Inspector</label><input type="text" id="qa-inspector" placeholder="Full name"></div>
+    </div>
+    <div class="sub-header">Mechanical Verification <span class="badge fail" id="mech-badge">FAIL</span></div>
+    <ul class="check-list">
+      <li><input type="checkbox" class="mech-cb" id="m1"><label for="m1"><strong>Structural Integrity</strong> — No layer separation, cracks, or sharp printing artifacts</label></li>
+      <li><input type="checkbox" class="mech-cb" id="m2"><label for="m2"><strong>Smooth Edges</strong> — Hand-sanded seams; safe touchpoints for sensory sensitivities</label></li>
+      <li><input type="checkbox" class="mech-cb" id="m3"><label for="m3"><strong>Fastener Tension</strong> — Screws flush, secure, not over-torqued into plastic</label></li>
+      <li><input type="checkbox" class="mech-cb" id="m4"><label for="m4"><strong>Actuation</strong> — Moving parts slide or depress without catching on internal walls</label></li>
+    </ul>
+    <div class="sub-header">Electrical Verification <span class="badge fail" id="elec-badge">FAIL</span></div>
+    <ul class="check-list">
+      <li><input type="checkbox" class="elec-cb" id="e1"><label for="e1"><strong>Solder Check</strong> — Joints are shiny, complete mounds with zero bridging or bare wire</label></li>
+      <li><input type="checkbox" class="elec-cb" id="e2"><label for="e2"><strong>Continuity Test</strong> — Multimeter passes on switch state activation</label></li>
+      <li><input type="checkbox" class="elec-cb" id="e3"><label for="e3"><strong>Click Feel</strong> — Button provides clear tactile feedback with no stickiness</label></li>
+      <li><input type="checkbox" class="elec-cb" id="e4"><label for="e4"><strong>Jack Integrity</strong> — 3.5mm plug is secure, strain relief properly installed</label></li>
+    </ul>
+    <div style="margin-top:16px;"><span class="badge-overall fail" id="overall-badge">OVERALL: FAIL</span></div>
+    <div class="signoff">
+      <div class="field-group"><label for="insp-name">Inspector Name</label><input type="text" id="insp-name" placeholder="Full name"></div>
+      <div class="field-group"><label for="insp-date">Date</label><input type="date" id="insp-date"></div>
+      <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+        <button class="btn-gold" onclick="markComplete()">Mark Complete</button>
+        <button class="btn-dark" onclick="resetQA()">Reset</button>
+        <span class="complete-msg" id="complete-msg">&#10003; Checklist Complete!</span>
+      </div>
+    </div>
+    <div class="fail-note">&#9888;&#65039; FAIL = Place in Red Bin</div>
+  </div>
+  <!-- SECTION 2: Printer Maintenance Log -->
+  <div class="section-header">Printer Maintenance Log</div>
+  <div class="card">
+    <p class="note-italic">Log routine maintenance for the Snapmaker U1 and Ender fleet.</p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Printer ID</th><th>Date</th><th>Clean Nozzle &#9744;</th><th>Level Bed &#9744;</th><th>Lube &#9744;</th><th>Belts &#9744;</th><th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="printer-tbody">
+          <tr><td>Snapmaker U1</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td>Ender 3 #1</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td>Ender 3 #2</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td>Ender 3 #3</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td>Ender 3 #4</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button class="btn-gold" onclick="addPrinterRow()">Add Row</button>
+      <button class="btn-red" onclick="clearPrinterTable()">Clear All</button>
+      <button class="btn-dark" onclick="window.print()">Print</button>
+    </div>
+  </div>
+  <!-- SECTION 3: Hardware & Filament Inventory -->
+  <div class="section-header">Hardware &amp; Filament Inventory</div>
+  <div class="card">
+    <p class="note-italic">Update whenever a spool is opened, runs low, or consumable bins are getting empty.</p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Material / Hardware Item</th><th>Location / Bin</th><th>Qty</th><th>Low? &#9744;</th><th>Notes / Need to Order</th>
+          </tr>
+        </thead>
+        <tbody id="inv-tbody">
+          <tr><td contenteditable="true">PETG filament</td><td contenteditable="true">Filament Rack</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">PLA filament</td><td contenteditable="true">Filament Rack</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">TPU flexible filament</td><td contenteditable="true">Filament Rack</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">Tactile switches &amp; buttons</td><td contenteditable="true">Parts Bin A</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">3.5mm audio jacks</td><td contenteditable="true">Parts Bin A</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">Heat-set inserts</td><td contenteditable="true">Parts Bin B</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">M3/M4 screws &amp; nuts</td><td contenteditable="true">Hardware Drawer</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">MicroSD cards 32GB+</td><td contenteditable="true">Electronics Shelf</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+          <tr><td contenteditable="true">USB flash drives 16GB+</td><td contenteditable="true">Electronics Shelf</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button class="btn-gold" onclick="addInvRow()">Add Row</button>
+      <button class="btn-red" onclick="clearInvTable()">Clear All</button>
+      <button class="btn-dark" onclick="window.print()">Print</button>
+    </div>
+  </div>
+</div>
+<footer>
+  <div>CTRL+Access @ DIYode | Guelph, Ontario | <a href="mailto:kait@diyode.com">kait@diyode.com</a> | <a href="https://diyode.com" target="_blank">diyode.com</a></div>
+  <div class="footer-right">Supported by Makers Making Change · Clubs That Care</div>
+</footer>
+<script>
+// QA Checklist Logic
+function updateBadge(cls, badgeId) {
+  var boxes = document.querySelectorAll('.' + cls);
+  var all = Array.from(boxes).every(function(cb){ return cb.checked; });
+  var b = document.getElementById(badgeId);
+  b.textContent = all ? 'PASS' : 'FAIL';
+  b.className = 'badge ' + (all ? 'pass' : 'fail');
+}
+function updateOverall() {
+  var all = Array.from(document.querySelectorAll('.mech-cb,.elec-cb')).every(function(cb){ return cb.checked; });
+  var b = document.getElementById('overall-badge');
+  b.textContent = all ? 'OVERALL: PASS' : 'OVERALL: FAIL';
+  b.className = 'badge-overall ' + (all ? 'pass' : 'fail');
+}
+document.querySelectorAll('.mech-cb').forEach(function(cb){
+  cb.addEventListener('change', function(){ updateBadge('mech-cb','mech-badge'); updateOverall(); });
+});
+document.querySelectorAll('.elec-cb').forEach(function(cb){
+  cb.addEventListener('change', function(){ updateBadge('elec-cb','elec-badge'); updateOverall(); });
+});
+function markComplete() {
+  document.getElementById('qa-card').classList.add('complete');
+}
+function resetQA() {
+  document.querySelectorAll('.mech-cb,.elec-cb').forEach(function(cb){ cb.checked = false; });
+  ['device-type','builder-name','serial-num','qa-inspector','insp-name'].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.value = '';
+  });
+  var d = document.getElementById('insp-date'); if(d) d.value = '';
+  document.getElementById('qa-card').classList.remove('complete');
+  updateBadge('mech-cb','mech-badge');
+  updateBadge('elec-cb','elec-badge');
+  updateOverall();
+}
+// Printer Table
+function addPrinterRow() {
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td contenteditable="true"></td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td>';
+  document.getElementById('printer-tbody').appendChild(tr);
+}
+function clearPrinterTable() {
+  if(!confirm('Clear all printer maintenance log entries?')) return;
+  var printers = ['Snapmaker U1','Ender 3 #1','Ender 3 #2','Ender 3 #3','Ender 3 #4'];
+  var tbody = document.getElementById('printer-tbody');
+  tbody.innerHTML = '';
+  printers.forEach(function(p){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+p+'</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td>';
+    tbody.appendChild(tr);
+  });
+}
+// Inventory Table
+function addInvRow() {
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td>';
+  document.getElementById('inv-tbody').appendChild(tr);
+}
+function clearInvTable() {
+  if(!confirm('Clear all inventory entries?')) return;
+  var items = [
+    ['PETG filament','Filament Rack'],['PLA filament','Filament Rack'],
+    ['TPU flexible filament','Filament Rack'],['Tactile switches &amp; buttons','Parts Bin A'],
+    ['3.5mm audio jacks','Parts Bin A'],['Heat-set inserts','Parts Bin B'],
+    ['M3/M4 screws &amp; nuts','Hardware Drawer'],['MicroSD cards 32GB+','Electronics Shelf'],
+    ['USB flash drives 16GB+','Electronics Shelf']
+  ];
+  var tbody = document.getElementById('inv-tbody');
+  tbody.innerHTML = '';
+  items.forEach(function(row){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td contenteditable="true">'+row[0]+'</td><td contenteditable="true">'+row[1]+'</td><td contenteditable="true"></td><td class="cc"><input type="checkbox"></td><td contenteditable="true"></td>';
+    tbody.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>

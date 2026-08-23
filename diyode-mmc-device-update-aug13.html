@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diyode Community Workshop — Device Production Update for MMC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Roboto+Slab:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#459B46;
+    --forest:#024E27;
+    --charcoal:#414042;
+    --ivory:#E7E8EA;
+    --white:#FCFCFD;
+    --yellow:#D8A928;
+    --red:#C82027;
+    --magenta:#D91B5D;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#d7d9db;
+    font-family:'Roboto Slab', serif;
+    color:var(--charcoal);
+    display:flex;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .sheet{
+    width:100%;
+    max-width:920px;
+    background:var(--ivory);
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:var(--forest);
+    color:var(--white);
+    padding:48px 48px 84px 48px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-10%;
+    top:0;
+    bottom:0;
+    width:55%;
+    background:var(--green);
+    transform:skewX(-14deg);
+    transform-origin:top;
+    z-index:0;
+  }
+  .hero-inner{position:relative;z-index:1;}
+  .wordmark{display:flex;align-items:flex-end;gap:10px;}
+  .wordmark svg{height:46px;display:block;}
+  .wordmark-text{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:40px;
+    letter-spacing:-1px;
+    line-height:1;
+  }
+  .sub-wordmark{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:lowercase;
+    margin:2px 0 0 2px;
+    color:var(--white);
+    opacity:0.9;
+  }
+  .tagline{
+    font-family:'Roboto Slab',serif;
+    font-weight:500;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-top:18px;
+    opacity:0.85;
+  }
+  .hero-title{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:34px;
+    line-height:1.15;
+    margin:22px 0 8px 0;
+    max-width:480px;
+  }
+  .hero-meta{
+    font-family:'Roboto',sans-serif;
+    font-size:13px;
+    opacity:0.85;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .hero-meta strong{font-weight:700;}
+
+  /* ===== STATS ===== */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:2px;
+    background:var(--charcoal);
+    margin-top:-40px;
+    position:relative;
+    z-index:2;
+    padding:0 32px;
+  }
+  .stat-card{
+    background:var(--white);
+    padding:20px 16px 18px;
+    text-align:center;
+  }
+  .stat-card:nth-child(2){background:var(--ivory);}
+  .stat-card:nth-child(4){background:var(--ivory);}
+  .stat-num{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:34px;
+    color:var(--forest);
+    line-height:1;
+  }
+  .stat-label{
+    font-family:'Roboto',sans-serif;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+    color:var(--charcoal);
+    margin-top:6px;
+  }
+
+  /* ===== CIRCUIT DIVIDER ===== */
+  .circuit{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:36px 48px 8px;
+  }
+  .circuit-label{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--forest);
+    white-space:nowrap;
+  }
+  .circuit svg{flex:1;height:14px;}
+
+  /* ===== TABLE ===== */
+  .table-wrap{padding:8px 48px 0;}
+  table{width:100%;border-collapse:collapse;font-family:'Roboto',sans-serif;font-size:13.5px;}
+  thead th{
+    text-align:left;
+    font-family:'Baloo 2',sans-serif;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--white);
+    background:var(--charcoal);
+    padding:10px 12px;
+  }
+  thead th.num, tbody td.num{text-align:center;}
+  tbody td{
+    padding:11px 12px;
+    border-bottom:1px solid rgba(65,64,66,0.12);
+    font-family:'Roboto Slab',serif;
+  }
+  tbody tr:nth-child(even){background:rgba(65,64,66,0.04);}
+  .device-name{font-weight:600;color:var(--forest);}
+  .pill{
+    display:inline-block;
+    font-family:'Roboto',sans-serif;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.4px;
+    padding:4px 10px;
+    border-radius:20px;
+    color:var(--white);
+  }
+  .pill-pass{background:var(--green);}
+  .pill-partial{background:var(--yellow);color:var(--charcoal);}
+  .pill-hold{background:var(--red);}
+  .note{font-size:11.5px;color:var(--charcoal);opacity:0.75;font-family:'Roboto',sans-serif;}
+
+  tfoot td{
+    padding:13px 12px;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    border-top:2px solid var(--charcoal);
+    background:rgba(69,155,70,0.12);
+  }
+
+  /* ===== CALLOUT ===== */
+  .callout-row{padding:28px 48px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .callout{
+    background:var(--white);
+    border-left:5px solid var(--yellow);
+    padding:16px 18px;
+    font-family:'Roboto',sans-serif;
+    font-size:13px;
+    line-height:1.55;
+  }
+  .callout.red{border-left-color:var(--red);}
+  .callout h4{
+    margin:0 0 8px 0;
+    font-family:'Baloo 2',sans-serif;
+    font-size:14px;
+    color:var(--charcoal);
+  }
+  .callout ul{margin:0;padding-left:18px;}
+
+  /* ===== GRANT STRIP ===== */
+  .grant-strip{
+    margin:32px 48px 0;
+    background:var(--forest);
+    color:var(--white);
+    padding:20px 24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    font-family:'Roboto',sans-serif;
+  }
+  .grant-item{min-width:150px;}
+  .grant-item .g-label{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;opacity:0.75;}
+  .grant-item .g-value{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px;margin-top:2px;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:28px 48px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Roboto',sans-serif;
+    font-size:12px;
+    color:var(--charcoal);
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .foot-logo{display:flex;align-items:center;gap:8px;opacity:0.85;}
+  .foot-logo svg{height:20px;}
+  .foot-logo span{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;color:var(--forest);}
+
+  @media(max-width:640px){
+    .hero{padding:32px 24px 76px;}
+    .stats{grid-template-columns:repeat(2,1fr);padding:0 16px;}
+    .circuit,.table-wrap,.callout-row,footer{padding-left:20px;padding-right:20px;}
+    .grant-strip{margin:28px 20px 0;}
+    .callout-row{grid-template-columns:1fr;}
+    table{font-size:12px;}
+    .hero-title{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="wordmark">
+        <svg viewBox="0 0 60 46" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="4,40 4,10 30,10" fill="none" stroke="#FCFCFD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="30,10 52,10" fill="none" stroke="#FCFCFD" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="38,2 38,18 50,10" fill="#FCFCFD"/>
+          <rect x="50" y="2" width="5" height="16" fill="#FCFCFD"/>
+        </svg>
+        <div class="wordmark-text">diyode</div>
+      </div>
+      <div class="sub-wordmark">community workshop</div>
+      <div class="tagline">Make &bull; Share &bull; Play</div>
+
+      <div class="hero-title">Device Production Update</div>
+      <div class="hero-meta">
+        <span>Prepared for <strong>Makers Making Change</strong></span>
+        <span>Clubs That Care Grant</span>
+        <span>As of <strong>August 13, 2026</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">85</div>
+      <div class="stat-label">Units Built</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">13</div>
+      <div class="stat-label">Device Types</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">78</div>
+      <div class="stat-label">Ready to Distribute</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">91%</div>
+      <div class="stat-label">QA Pass Rate</div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="circuit">
+    <div class="circuit-label">Production Log</div>
+    <svg viewBox="0 0 400 14" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="7" x2="160" y2="7" stroke="#024E27" stroke-width="2"/>
+      <polygon points="168,1 168,13 180,7" fill="#024E27"/>
+      <rect x="180" y="1" width="3" height="12" fill="#024E27"/>
+      <line x1="183" y1="7" x2="400" y2="7" stroke="#024E27" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Device</th>
+          <th class="num">Built</th>
+          <th class="num">QA Hold</th>
+          <th class="num">Ready</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="device-name">MMC10 Beverage Opener</td>
+          <td class="num">34</td><td class="num">4</td><td class="num">30</td>
+          <td><span class="pill pill-partial">Partial</span><div class="note">Old model, bed leveling &amp; adhesion, plate overcrowding</div></td>
+        </tr>
+        <tr>
+          <td class="device-name">Bag Carrier</td>
+          <td class="num">5</td><td class="num">3</td><td class="num">2</td>
+          <td><span class="pill pill-partial">Partial</span><div class="note">Bed temp, first-layer adhesion, overhang angle</div></td>
+        </tr>
+        <tr>
+          <td class="device-name">Signature Guide</td>
+          <td class="num">12</td><td class="num">0</td><td class="num">12</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Key Turner</td>
+          <td class="num">4</td><td class="num">0</td><td class="num">4</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Blister Pack Opener</td>
+          <td class="num">3</td><td class="num">0</td><td class="num">3</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Tube Opener</td>
+          <td class="num">6</td><td class="num">0</td><td class="num">6</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Jar Opener (40mm)</td>
+          <td class="num">3</td><td class="num">0</td><td class="num">3</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Jar Opener (35mm)</td>
+          <td class="num">1</td><td class="num">0</td><td class="num">1</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Palm Pen Holder</td>
+          <td class="num">4</td><td class="num">0</td><td class="num">4</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Jar Opener (30mm)</td>
+          <td class="num">1</td><td class="num">0</td><td class="num">1</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Spruce Joystick Case</td>
+          <td class="num">1</td><td class="num">0</td><td class="num">1</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+        <tr>
+          <td class="device-name">Braille Stylus Set</td>
+          <td class="num">1</td><td class="num">1</td><td class="num">0</td>
+          <td><span class="pill pill-hold">Rework</span><div class="note">Sized incorrectly &mdash; scale to be corrected on next print</div></td>
+        </tr>
+        <tr>
+          <td class="device-name">Book Page Holder</td>
+          <td class="num">10</td><td class="num">0</td><td class="num">10</td>
+          <td><span class="pill pill-pass">Cleared</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Total</td>
+          <td class="num">85</td>
+          <td class="num">8</td>
+          <td class="num">78</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- CALLOUTS -->
+  <div class="callout-row">
+    <div class="callout">
+      <h4>QA Watchlist</h4>
+      <ul>
+        <li>Beverage Opener: retire old model, re-level bed, reduce parts per plate</li>
+        <li>Bag Carrier: raise bed temperature, review overhang angle on redesign</li>
+      </ul>
+    </div>
+    <div class="callout red">
+      <h4>Needs Rework</h4>
+      <ul>
+        <li>Braille Stylus Set: scale correction needed before next batch (1 unit held)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- GRANT STRIP -->
+  <div class="grant-strip">
+    <div class="grant-item">
+      <div class="g-label">Grant Goal</div>
+      <div class="g-value">20+ devices</div>
+    </div>
+    <div class="grant-item">
+      <div class="g-label">Progress</div>
+      <div class="g-value">78 ready &mdash; goal exceeded</div>
+    </div>
+    <div class="grant-item">
+      <div class="g-label">Grant Spend</div>
+      <div class="g-value">$1,791.12 / $3,000</div>
+    </div>
+    <div class="grant-item">
+      <div class="g-label">Remaining</div>
+      <div class="g-value">$1,208.88</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-logo">
+      <svg viewBox="0 0 60 46" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="4,40 4,10 30,10" fill="none" stroke="#024E27" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="30,10 52,10" fill="none" stroke="#024E27" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="38,2 38,18 50,10" fill="#414042"/>
+        <rect x="50" y="2" width="5" height="16" fill="#414042"/>
+      </svg>
+      <span>diyode</span>
+    </div>
+    <div>Kait Sullivan, Project Lead &middot; kait@diyode.com &middot; www.diyode.com</div>
+  </footer>
+
+</div>
+</body>
+</html>

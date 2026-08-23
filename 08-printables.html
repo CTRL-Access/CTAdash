@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printables — CTRL+Access Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #004E27;
+  --green: #449B46;
+  --pink: #D91B5D;
+  --gold: #D8A928;
+  --blue: #214BA6;
+  --red: #C82026;
+  --card: #E7E9EB;
+  --dark: #2E2E2E;
+  --white: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--forest); color: var(--dark); font-family: 'Roboto Slab', serif; margin: 0; }
+h1,h2,h3,h4 { font-family: 'Nunito', sans-serif; }
+
+/* Accent bar */
+.accent-bar { height: 8px; background: #449B46; width: 100%; position: fixed; top: 0; left: 0; z-index: 1000; }
+
+/* Nav */
+.navbar {
+  background: #2E2E2E;
+  position: sticky;
+  top: 8px;
+  z-index: 999;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.nav-logo { font-family: 'Nunito', sans-serif; font-weight: 800; color: #fff; font-size: 1.2rem; text-decoration: none; }
+.nav-links { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Roboto Slab', serif;
+  font-size: 0.82rem;
+  padding: 4px 8px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.nav-links a:hover { border-bottom-color: #449B46; }
+.nav-links a.active { border-bottom: 2px solid #449B46; font-weight: 700; }
+
+/* Page wrapper */
+.page-wrapper { max-width: 1200px; margin: 0 auto; padding: 30px 40px 60px; }
+
+/* Section header */
+.section-header {
+  color: #D91B5D;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #D91B5D;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+.page-title {
+  color: #D91B5D;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  border-bottom: 2px solid #D91B5D;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+/* Intro */
+.intro-text { color: #E7E9EB; font-size: 1rem; line-height: 1.7; margin-bottom: 32px; max-width: 820px; }
+
+/* Card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.ws-card {
+  background: #E7E9EB;
+  border-radius: 12px;
+  padding: 20px;
+  color: #2E2E2E;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ws-card h3 { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; color: #004E27; }
+.ws-card p { font-size: 0.85rem; line-height: 1.5; flex: 1; }
+.btn-gold {
+  background: #D8A928;
+  color: #2E2E2E;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 18px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  align-self: flex-start;
+  transition: opacity 0.2s;
+}
+.btn-gold:hover { opacity: 0.85; }
+
+/* Modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.modal-controls {
+  display: flex;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #f0f0f0;
+  border-radius: 12px 12px 0 0;
+  border-bottom: 1px solid #ccc;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.btn-print {
+  background: #D8A928;
+  color: #2E2E2E;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 18px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-close {
+  background: #2E2E2E;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 18px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.modal-content { padding: 28px 32px 32px; }
+
+/* Footer */
+footer {
+  background: #2E2E2E;
+  color: #fff;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  margin-top: 40px;
+}
+footer a { color: #D8A928; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .navbar { padding: 0 16px; }
+  .page-wrapper { padding: 20px 16px 40px; }
+}
+@media (max-width: 600px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="accent-bar"></div>
+<nav class="navbar">
+  <a href="01-overview.html" class="nav-logo">CTRL+Access</a>
+  <div class="nav-links">
+    <a href="01-overview.html">Overview</a>
+    <a href="02-volunteers.html">Volunteers</a>
+    <a href="03-device-library.html">Device Library</a>
+    <a href="04-qa-operations.html">QA &amp; Operations</a>
+    <a href="05-budget.html">Budget</a>
+    <a href="06-sponsorship.html">Sponsorship</a>
+    <a href="07-resources.html">Resources</a>
+    <a href="08-printables.html" class="active">Printables</a>
+  </div>
+</nav>
+<div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-controls">
+      <button class="btn-print" onclick="printWorksheet()">🖨️ Print This Page</button>
+      <button class="btn-close" onclick="closeModal()">✕ Close</button>
+    </div>
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+</div>
+<div class="page-wrapper">
+  <h1 class="page-title">Printables</h1>
+  <p class="intro-text">Click any worksheet to open a print-ready version. Print single-sided for shop clipboards or a 3-ring binder. Photocopy as needed — these are master templates.</p>
+  <div class="card-grid" id="card-grid"></div>
+</div>
+<footer>
+  <span>CTRL+Access @ DIYode &nbsp;|&nbsp; Guelph, Ontario &nbsp;|&nbsp; <a href="mailto:kait@diyode.com">kait@diyode.com</a> &nbsp;|&nbsp; <a href="https://diyode.com" target="_blank">diyode.com</a></span>
+  <span>Supported by Makers Making Change &nbsp;·&nbsp; Clubs That Care</span>
+</footer>
+<script>
+// ─── Shared worksheet helpers ───────────────────────────────────────────────
+function wsHeader(title) {
+  return `<div style="background:#449B46;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:8px 8px 0 0;margin-bottom:20px;">
+    <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.2rem;">CTRL+Access</span>
+    <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;">${title}</span>
+    <span style="font-family:'Roboto Slab',serif;font-size:0.9rem;">Date: _______________</span>
+  </div>`;
+}
+function wsFooter() {
+  return `<div style="margin-top:28px;padding-top:10px;border-top:1px solid #ccc;text-align:center;font-family:'Roboto Slab',serif;font-size:0.8rem;color:#555;">
+    CTRL+Access @ DIYode &nbsp;|&nbsp; Makers Making Change Chapter &nbsp;|&nbsp; Guelph, Ontario
+  </div>`;
+}
+function wsSubhead(text) {
+  return `<div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:#D91B5D;border-bottom:1px solid #D91B5D;padding-bottom:4px;margin:18px 0 10px;">${text}</div>`;
+}
+function wsTable(cols, rows, extraStyle) {
+  let th = cols.map(c=>`<th style="background:#004E27;color:#fff;padding:7px 8px;font-family:'Nunito',sans-serif;font-size:0.82rem;text-align:left;border:1px solid #ccc;">${c}</th>`).join('');
+  let trs = '';
+  for(let i=0;i<rows;i++){
+    let tds = cols.map(()=>`<td style="padding:6px 8px;border:1px solid #ccc;font-size:0.85rem;height:28px;"></td>`).join('');
+    trs += `<tr style="background:${i%2===0?'#fff':'#f9f9f9'}">${tds}</tr>`;
+  }
+  return `<table style="width:100%;border-collapse:collapse;margin-bottom:16px;${extraStyle||''}"><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`;
+}
+function wsLineBox(label, lines) {
+  let lns = '';
+  for(let i=0;i<lines;i++) lns += `<div style="border-bottom:1px solid #999;height:28px;margin-bottom:4px;"></div>`;
+  return `<div style="margin-bottom:14px;"><div style="font-family:'Nunito',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:6px;">${label}</div>${lns}</div>`;
+}
+function wsCheck(label, big) {
+  let sz = big ? '20px' : '16px';
+  let fs = big ? '1.1rem' : '0.9rem';
+  let lh = big ? '2.2' : '1.8';
+  return `<div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:${big?'10px':'4px'};line-height:${lh};">
+    <input type="checkbox" style="width:${sz};height:${sz};margin-top:3px;flex-shrink:0;accent-color:#449B46;">
+    <span style="font-family:'Roboto Slab',serif;font-size:${fs};">${label}</span>
+  </div>`;
+}
+function wsUnderline(label, width) {
+  return `<span style="display:inline-block;margin-right:24px;margin-bottom:10px;font-family:'Roboto Slab',serif;font-size:0.9rem;">${label}: <span style="display:inline-block;width:${width||'140px'};border-bottom:1px solid #333;">&nbsp;</span></span>`;
+}
+
+// ─── WS1: Volunteer Sign-In Log ──────────────────────────────────────────────
+const ws1 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Volunteer Sign-In Log')}
+  <p style="font-style:italic;font-size:0.9rem;margin-bottom:16px;color:#555;">Please sign in at every build night or shop visit.</p>
+  ${wsTable(['Date','Name','Hours','Station / Task','Comments'],15)}
+  <hr style="border:none;border-top:2px solid #449B46;margin:24px 0;">
+  ${wsSubhead('The Stuck? Task List')}
+  <div style="columns:2;gap:24px;margin-top:8px;">
+    ${['Organize loose hardware into bins','Print and attach new labels','Update Filament Inventory log','Photograph finished projects','Assemble Grab-and-Go parts kits','Sand 3D printed shells and remove supports','Perform QA checks on finished devices','Clean printer beds with IPA','Review and update a documentation guide','Ask another member if they need help'].map(t=>wsCheck(t)).join('')}
+  </div>
+  ${wsFooter()}
+</div>`;
+
+// ─── WS2: Volunteer Skill Map ────────────────────────────────────────────────
+const ws2 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Volunteer Skill Map')}
+  <div style="margin-bottom:14px;">
+    ${wsUnderline('Name','200px')}${wsUnderline('Date','140px')}
+  </div>
+  ${wsSubhead('Experience Level')}
+  <div style="display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px;">
+    ${['Beginner','Intermediate','Advanced','Professional'].map(l=>`<label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;"><input type="checkbox" style="width:16px;height:16px;accent-color:#449B46;">${l}</label>`).join('')}
+  </div>
+  ${wsSubhead('Interested In')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:16px;">
+    ${['CAD & 3D Modeling','3D Printing','Photography / Media','Event Planning','Electronics / Wiring','Soldering','Graphic Design','Quality Assurance','Woodworking','Documentation','Community Outreach','Device Testing'].map(t=>wsCheck(t)).join('')}
+  </div>
+  ${wsSubhead('Availability')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:16px;">
+    ${['Mornings','Afternoons','Evenings','Weekdays','Weekends','Flexible','Remote Tasks','In-Shop Tasks'].map(t=>wsCheck(t)).join('')}
+  </div>
+  ${wsSubhead('Notes / Special Skills')}
+  ${[1,2,3,4,5,6].map(()=>`<div style="border-bottom:1px solid #999;height:28px;margin-bottom:6px;"></div>`).join('')}
+  ${wsFooter()}
+</div>`;
+
+// ─── WS3: Build Night Planner ────────────────────────────────────────────────
+const ws3 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Build Night Planner')}
+  <div style="margin-bottom:16px;">
+    ${wsUnderline('Date','160px')}${wsUnderline('Event Lead','200px')}
+  </div>
+  ${wsLineBox('Theme / Goal for Tonight',3)}
+  ${wsLineBox('Required Tools & Stations to Prep',3)}
+  ${wsLineBox('Partner Focus & Expected Output',3)}
+  ${wsSubhead('Volunteer Assignments')}
+  ${wsTable(['Name','Station','Task'],10)}
+  ${wsFooter()}
+</div>`;
+
+// ─── WS4: Device QA Checklist ────────────────────────────────────────────────
+const ws4 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Device QA Checklist')}
+  <div style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:4px 0;">
+    ${wsUnderline('Device Type / Model','180px')}${wsUnderline('Builder','160px')}${wsUnderline('Serial #','120px')}${wsUnderline('QA Inspector','160px')}
+  </div>
+  ${wsSubhead('Mechanical Verification')}
+  ${wsCheck('Structural Integrity — No layer separation, cracks, or sharp printing artifacts')}
+  ${wsCheck('Smooth Edges — Hand-sanded seams; safe touchpoints for sensory sensitivities')}
+  ${wsCheck('Fastener Tension — Screws flush, secure, not over-torqued into plastic')}
+  ${wsCheck('Actuation — Moving parts slide or depress without catching on internal walls')}
+  ${wsSubhead('Electrical Verification')}
+  ${wsCheck('Solder Check — Joints are shiny, complete mounds with zero bridging or bare wire')}
+  ${wsCheck('Continuity Test — Multimeter passes on switch state activation')}
+  ${wsCheck('Click Feel — Button provides clear tactile feedback with no stickiness')}
+  ${wsCheck('Jack Integrity — 3.5mm plug is secure, strain relief properly installed')}
+  ${wsSubhead('Sign-Off')}
+  <div style="margin-bottom:12px;">
+    ${wsUnderline('Inspector','160px')}${wsUnderline('Date','140px')}${wsUnderline('Signature','200px')}
+  </div>
+  <div style="background:#fff0f0;border:2px solid #C82026;border-radius:8px;padding:12px 16px;color:#C82026;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;margin-top:8px;">
+    ⚠️ FAIL = Place in Red Bin
+  </div>
+  ${wsFooter()}
+</div>`;
+
+// ─── WS5: Printer Maintenance Log ───────────────────────────────────────────
+const ws5 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Printer Maintenance Log')}
+  <p style="font-size:0.88rem;color:#555;margin-bottom:16px;font-style:italic;">Log routine maintenance for the Snapmaker U1 and Ender fleet.</p>
+  ${wsTable(['Printer ID','Date','Clean Nozzle ☐','Level Bed ☐','Lube ☐','Belts ☐','Notes'],12)}
+  ${wsFooter()}
+</div>`;
+
+// ─── WS6: Hardware & Filament Inventory ─────────────────────────────────────
+const ws6 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Hardware & Filament Inventory')}
+  <p style="font-size:0.88rem;color:#555;margin-bottom:16px;font-style:italic;">Update whenever a spool is opened, runs low, or consumable bins are getting empty.</p>
+  ${wsTable(['Material / Hardware Item','Location / Bin','Qty','Low? ☐','Notes / Need to Order'],20)}
+  ${wsFooter()}
+</div>`;
+
+// ─── WS7: Device Build Tracker ───────────────────────────────────────────────
+const ws7 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Device Build Tracker')}
+  <div style="background:#f0f7f0;border:1px solid #449B46;border-radius:8px;padding:10px 16px;margin-bottom:14px;font-size:0.9rem;">
+    <strong>MMC Grant Goal:</strong> 10+ volunteers &nbsp;|&nbsp; 20 devices built &amp; distributed &nbsp;|&nbsp; Progress: _____ / 20
+  </div>
+  <p style="font-size:0.85rem;color:#555;margin-bottom:14px;"><strong>Common Devices:</strong> Pop-Tab Popper &nbsp;|&nbsp; Adaptive Switch &nbsp;|&nbsp; Palm-Press Switch &nbsp;|&nbsp; Key Turner &nbsp;|&nbsp; Ergonomic Pen Grip</p>
+  ${wsTable(['Device Type','Builder','Date Started','Date Complete','Serial #','Recipient / Partner','Status','Notes'],15)}
+  ${wsFooter()}
+</div>`;
+
+// ─── WS8: Budget Tracker ─────────────────────────────────────────────────────
+const ws8 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Budget Tracker')}
+  <div style="background:#fffbea;border:1px solid #D8A928;border-radius:8px;padding:10px 16px;margin-bottom:14px;font-size:0.9rem;">
+    <strong>MMC Grant Total: $3,000.00 CAD</strong>
+  </div>
+  ${wsTable(['Date','Description','Category','In/Out','Amount','Running Total','Notes / Receipt #'],20)}
+  <div style="border:1px solid #ccc;border-radius:8px;padding:12px 16px;background:#f5f5f5;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.9rem;display:flex;gap:32px;flex-wrap:wrap;">
+    <span>Period Total In: _______________</span>
+    <span>Period Total Out: _______________</span>
+    <span>Balance: _______________</span>
+  </div>
+  ${wsFooter()}
+</div>`;
+
+// ─── WS9: Sponsorship Outreach Tracker ───────────────────────────────────────
+const ws9 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  ${wsHeader('Sponsorship Outreach Tracker')}
+  <p style="font-size:0.88rem;color:#555;margin-bottom:8px;font-style:italic;">Update after each follow-up.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+    ${['Sent','Follow-Up','Confirmed','Declined','In Discussion'].map(s=>`<span style="background:#E7E9EB;border-radius:6px;padding:3px 10px;font-size:0.8rem;font-family:'Nunito',sans-serif;font-weight:700;">${s}</span>`).join('')}
+  </div>
+  ${wsTable(['Company','Contact Email','Ask Type','Status','Date Sent','Notes / Follow-Up'],15)}
+  ${wsFooter()}
+</div>`;
+
+// ─── WS10: Stuck? Task List ───────────────────────────────────────────────────
+const ws10 = `<div style="font-family:'Roboto Slab',serif;color:#2E2E2E;max-width:860px;margin:0 auto;">
+  <div style="background:#449B46;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:8px 8px 0 0;margin-bottom:28px;">
+    <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.2rem;">CTRL+Access</span>
+    <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;">Not Sure What to Work On?</span>
+    <span style="font-size:0.9rem;">Date: _______________</span>
+  </div>
+  <div style="text-align:center;margin-bottom:28px;">
+    <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:2rem;color:#004E27;margin-bottom:8px;">Not sure what to work on?</div>
+    <div style="font-family:'Nunito',sans-serif;font-weight:700;font-size:1.2rem;color:#449B46;">Pick one and check it off.</div>
+  </div>
+  <div style="max-width:600px;margin:0 auto;">
+    ${['Organize loose hardware into bins','Print and attach new labels','Update Filament Inventory log','Photograph finished projects','Assemble Grab-and-Go parts kits','Sand 3D printed shells and remove supports','Perform QA checks on finished devices','Clean printer beds with IPA','Review and update a documentation guide','Ask another member if they need help'].map(t=>wsCheck(t,true)).join('')}
+  </div>
+  <div style="margin-top:36px;padding-top:12px;border-top:2px solid #449B46;text-align:center;font-family:'Roboto Slab',serif;font-size:0.85rem;color:#555;">
+    CTRL+Access @ DIYode &nbsp;|&nbsp; Building inclusive access. One build at a time. &nbsp;|&nbsp; Makers Making Change Chapter
+  </div>
+</div>`;
+
+// ─── Worksheet registry ───────────────────────────────────────────────────────
+const worksheets = { ws1, ws2, ws3, ws4, ws5, ws6, ws7, ws8, ws9, ws10 };
+
+// ─── Card data ────────────────────────────────────────────────────────────────
+const cards = [
+  { id:'ws1', name:'WS1 — Volunteer Sign-In Log',       desc:'Track attendance, hours, and station assignments for every build night or shop visit.' },
+  { id:'ws2', name:'WS2 — Volunteer Skill Map',          desc:'Map each volunteer\'s skills, interests, and availability to match them to the right tasks.' },
+  { id:'ws3', name:'WS3 — Build Night Planner',          desc:'Plan goals, tool prep, partner focus, and volunteer assignments before each session.' },
+  { id:'ws4', name:'WS4 — Device QA Checklist',          desc:'Mechanical and electrical sign-off checklist for every finished assistive device.' },
+  { id:'ws5', name:'WS5 — Printer Maintenance Log',      desc:'Track nozzle cleaning, bed levelling, lubrication, and belt checks for the printer fleet.' },
+  { id:'ws6', name:'WS6 — Hardware & Filament Inventory',desc:'Log filament spools, hardware bins, and consumables — flag low stock for reorder.' },
+  { id:'ws7', name:'WS7 — Device Build Tracker',         desc:'Track every device from start to distribution, with serial numbers and recipient info.' },
+  { id:'ws8', name:'WS8 — Budget Tracker',               desc:'Record all income and expenses against the MMC grant with running totals.' },
+  { id:'ws9', name:'WS9 — Sponsorship Outreach Tracker', desc:'Track every sponsor contact, ask type, status, and follow-up notes.' },
+  { id:'ws10',name:'WS10 — "Stuck?" Task List',          desc:'Large-format poster for the shop wall — pick a task when you\'re not sure what to do.' },
+];
+
+// ─── Render card grid ─────────────────────────────────────────────────────────
+(function renderCards() {
+  const grid = document.getElementById('card-grid');
+  cards.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'ws-card';
+    div.innerHTML = `<h3>${c.name}</h3><p>${c.desc}</p><button class="btn-gold" onclick="openWorksheet('${c.id}')">Open &amp; Print</button>`;
+    grid.appendChild(div);
+  });
+})();
+
+// ─── Modal logic ──────────────────────────────────────────────────────────────
+let currentWsId = null;
+
+function openWorksheet(id) {
+  currentWsId = id;
+  document.getElementById('modal-content').innerHTML = worksheets[id];
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  currentWsId = null;
+}
+
+function printWorksheet() {
+  if (!currentWsId) return;
+  const content = worksheets[currentWsId];
+  const win = window.open('', '_blank', 'width=960,height=800');
+  win.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CTRL+Access Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto Slab', serif; color: #2E2E2E; background: #fff; padding: 0.75in; }
+  h1,h2,h3,h4 { font-family: 'Nunito', sans-serif; }
+  input[type=checkbox] { width: 16px; height: 16px; }
+  @media print {
+    body { padding: 0.75in; }
+    @page { margin: 0.75in; }
+  }
+</style>
+</head>
+<body>${content}</body>
+</html>`);
+  win.document.close();
+  win.onload = function() { win.focus(); win.print(); };
+}
+
+// Close modal on overlay click
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+// Close on Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</script>
+</body>
+</html>

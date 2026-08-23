@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTRL+Access | Volunteer Handbook</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            forest: '#004E27',
+                            green: '#449B46',
+                            pink: '#D91B5D',
+                            gold: '#D8A928',
+                            blue: '#214BA6',
+                            dark: '#2E2E2E',
+                            light: '#F8F9FA'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Nunito', 'sans-serif'],
+                        body: ['Roboto Slab', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E7E9EB;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .document-container {
+            max-width: 8.5in; /* Standard letter width */
+            margin: 2rem auto;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Print-specific overrides to ensure perfect paper output */
+        @media print {
+            @page {
+                margin: 0.75in;
+                size: letter;
+            }
+            body {
+                background-color: white;
+            }
+            .document-container {
+                margin: 0;
+                box-shadow: none;
+                max-width: 100%;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break-before {
+                page-break-before: always;
+            }
+            .avoid-break {
+                page-break-inside: avoid;
+            }
+            /* Adjust headings for print */
+            h2 {
+                page-break-after: avoid;
+            }
+        }
+
+        /* Custom Bullet Points */
+        .custom-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .custom-list li::before {
+            content: "•";
+            color: #D91B5D; /* brand-pink */
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+    </style>
+</head>
+<body class="font-body text-brand-dark antialiased">
+
+    <div class="fixed bottom-6 right-6 no-print z-50">
+        <button onclick="window.print()" class="bg-brand-pink hover:bg-pink-700 text-white font-heading font-bold py-3 px-6 rounded-full shadow-lg transition-transform transform hover:scale-105 flex items-center gap-2 text-lg">
+            <i class="fa-solid fa-print"></i> Print Handbook
+        </button>
+    </div>
+
+    <main class="document-container">
+        
+        <!-- Cover / Header Section -->
+        <header class="bg-brand-forest text-white px-10 py-12 border-b-8 border-brand-green avoid-break relative overflow-hidden">
+            <!-- Decorative background elements -->
+            <div class="absolute top-0 right-0 opacity-10 text-[10rem] -mt-10 -mr-10">
+                <i class="fa-solid fa-universal-access"></i>
+            </div>
+            
+            <div class="relative z-10">
+                <p class="font-heading font-bold text-brand-gold tracking-widest uppercase mb-2">Volunteer Handbook</p>
+                <h1 class="font-heading font-black text-5xl mb-4">CTRL+Access</h1>
+                <p class="text-xl font-heading font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-brand-pink"></i> 
+                    DIYode Community Workshop | Guelph, Ontario
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Content Padding Wrapper -->
+        <div class="px-10 py-8 space-y-10">
+
+            <section class="avoid-break text-lg">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-4 border-b-2 border-gray-100 pb-2">Welcome & Introduction</h2>
+                <p class="mb-4">Welcome to CTRL+Access. We're glad you're here.</p>
+                <p class="mb-4"><strong>CTRL+Access</strong> is a community assistive technology program based at DIYode Community Workshop in Guelph, Ontario. We design, build, and distribute low-cost adaptive devices for people with disabilities: accessible gaming switches, pen grips, signature guides, and more.</p>
+                <p class="mb-4">We're funded through a $3,000 micro-grant from <strong>Makers Making Change (MMC)</strong>, a national open-source assistive technology organization. Our goal is to produce 20+ adaptive devices for people in our region — and to build a program that keeps going long after this first grant cycle.</p>
+                <div class="bg-brand-light p-5 border-l-4 border-brand-blue rounded-r-lg mt-6">
+                    <p class="font-bold text-brand-dark mb-1 font-heading text-xl">Why volunteers matter:</p>
+                    <p>CTRL+Access runs on community. Every device we build is made possible by people who show up, contribute what they can, and care about the work. You don't need to be an expert. You don't need to be at full capacity. <strong>You just need to show up.</strong></p>
+                </div>
+            </section>
+
+            <section class="avoid-break">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-4 border-b-2 border-gray-100 pb-2">Our Mission & Values</h2>
+                <p class="text-lg mb-6"><strong>Mission:</strong> Design and build low-cost, open-source adaptive devices for people with disabilities in our region, and do it in a way that's accessible, sustainable, and community-driven.</p>
+                
+                <h3 class="font-heading font-bold text-xl text-gray-500 uppercase tracking-wide mb-4">Core Values</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-dark mb-1"><i class="fa-solid fa-universal-access text-brand-pink w-6"></i> Accessibility First</h4>
+                        <p class="text-sm text-gray-700">Every decision starts with the question: is this accessible? Not just for the people who receive our devices, but for the people who make them.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-dark mb-1"><i class="fa-solid fa-people-group text-brand-blue w-6"></i> Community Before Competition</h4>
+                        <p class="text-sm text-gray-700">We share everything. Our designs, our documentation, our failures. The goal is not to be the best; it's to make things better for everyone.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-dark mb-1"><i class="fa-solid fa-code-branch text-brand-green w-6"></i> Open Source Always</h4>
+                        <p class="text-sm text-gray-700">Every device we build is documented and released under an open-source license. Anyone can build on our work.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-dark mb-1"><i class="fa-solid fa-book-open text-brand-gold w-6"></i> Documentation Matters</h4>
+                        <p class="text-sm text-gray-700">A device that isn't documented can't be replicated, improved, or trusted. We document as we go.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-dark mb-1"><i class="fa-solid fa-check-double text-brand-forest w-6"></i> Finished Is Better Than Perfect</h4>
+                        <p class="text-sm text-gray-700">A working device in someone's hands today is worth more than a perfect device that never ships.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-dark mb-1"><i class="fa-solid fa-broom text-gray-600 w-6"></i> Leave It Better Than You Found It</h4>
+                        <p class="text-sm text-gray-700">Every build night, every session, we aim to leave the workshop and the community a little better than we found it.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="avoid-break mt-10">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-3">The Volunteer Energy Model</h2>
+                <p class="text-lg text-gray-600 mb-6">Not everyone arrives with the same energy every day. That's not a problem — it's a reality we design around. Before every build night, do a quick check-in with yourself: <strong>what's your energy level today?</strong></p>
+
+                <div class="space-y-4">
+                    <!-- Green Energy -->
+                    <div class="bg-[#F0FDF4] border-2 border-[#4ADE80] rounded-xl p-5 flex flex-col md:flex-row gap-4 avoid-break">
+                        <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-[#4ADE80] pb-3 md:pb-0 md:pr-4">
+                            <h3 class="font-heading font-black text-2xl text-[#166534] flex items-center gap-2 mb-2">
+                                🟢 Green
+                            </h3>
+                            <span class="inline-block bg-[#BBF7D0] text-[#166534] text-xs font-bold uppercase tracking-wide px-2 py-1 rounded-full mb-2">Full Capacity</span>
+                            <p class="text-sm text-[#15803D]">You're focused, ready to learn, and up for a challenge.</p>
+                        </div>
+                        <div class="md:w-2/3">
+                            <ul class="custom-list text-sm text-[#166534] grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                                <li>Lead a build station</li>
+                                <li>Tackle a new device prototype</li>
+                                <li>Write or update documentation</li>
+                                <li>Train another volunteer</li>
+                                <li>Run a QA check on completed devices</li>
+                                <li>Work on electronics assembly</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Yellow Energy -->
+                    <div class="bg-[#FEFCE8] border-2 border-[#FACC15] rounded-xl p-5 flex flex-col md:flex-row gap-4 avoid-break">
+                        <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-[#FACC15] pb-3 md:pb-0 md:pr-4">
+                            <h3 class="font-heading font-black text-2xl text-[#854D0E] flex items-center gap-2 mb-2">
+                                🟡 Yellow
+                            </h3>
+                            <span class="inline-block bg-[#FEF08A] text-[#854D0E] text-xs font-bold uppercase tracking-wide px-2 py-1 rounded-full mb-2">Moderate Capacity</span>
+                            <p class="text-sm text-[#A16207]">You're present but not at full capacity. You want to contribute without heavy cognitive load.</p>
+                        </div>
+                        <div class="md:w-2/3">
+                            <ul class="custom-list text-sm text-[#854D0E] grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                                <li>Follow a grab-and-go kit</li>
+                                <li>Assemble pre-prepped components</li>
+                                <li>Sand, finish, or package completed devices</li>
+                                <li>Restock supplies</li>
+                                <li>Update the logbook</li>
+                                <li>Sort and organize inventory</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Red Energy -->
+                    <div class="bg-[#FEF2F2] border-2 border-[#F87171] rounded-xl p-5 flex flex-col md:flex-row gap-4 avoid-break">
+                        <div class="md:w-1/3 border-b md:border-b-0 md:border-r border-[#F87171] pb-3 md:pb-0 md:pr-4">
+                            <h3 class="font-heading font-black text-2xl text-[#991B1B] flex items-center gap-2 mb-2">
+                                🔴 Red
+                            </h3>
+                            <span class="inline-block bg-[#FECACA] text-[#991B1B] text-xs font-bold uppercase tracking-wide px-2 py-1 rounded-full mb-2">Low Capacity</span>
+                            <p class="text-sm text-[#B91C1C]">You showed up, and that matters. Low-demand tasks only.</p>
+                        </div>
+                        <div class="md:w-2/3 flex flex-col justify-center">
+                            <ul class="custom-list text-sm text-[#991B1B] grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                                <li>Label bags and components</li>
+                                <li>Fold and stuff zines</li>
+                                <li>Wind filament</li>
+                                <li>Tidy the workspace</li>
+                                <li>Keep someone company while they work</li>
+                            </ul>
+                            <p class="mt-3 text-sm font-bold text-[#991B1B] italic border-t border-[#FCA5A5] pt-2">There is no wrong answer. Showing up at Red is still showing up.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-break-before">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-6 border-b-2 border-gray-100 pb-2">How to Get Started</h2>
+                <div class="flex flex-col space-y-6">
+                    <div class="flex gap-4">
+                        <div class="bg-brand-dark text-white font-heading font-bold text-xl rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0">1</div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl mb-1">Sign up</h3>
+                            <p class="text-gray-700">Fill out the volunteer sign-up form (available at DIYode or via QR code). We'll collect your name, contact info, and a few questions about your skills and availability.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-brand-dark text-white font-heading font-bold text-xl rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0">2</div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl mb-1">Skill-Map meeting</h3>
+                            <p class="text-gray-700">Before your first build night, you'll have a short (15-minute) Skill-Map meeting with Kait. This is a casual conversation — no test, no pressure. We want to understand your skills, interests, and how you like to work so we can set you up for success.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-brand-dark text-white font-heading font-bold text-xl rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0">3</div>
+                        <div>
+                            <h3 class="font-heading font-bold text-xl mb-1">Orientation</h3>
+                            <p class="text-gray-700">At your first build night, you'll get a quick tour of the workshop, an introduction to the grab-and-go kit system, and a station assignment based on your energy level and skills. <br><span class="font-bold text-brand-pink mt-1 inline-block">No experience required. We'll teach you what you need to know.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="avoid-break">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-4 border-b-2 border-gray-100 pb-2">Build Night Guide</h2>
+                <p class="text-lg text-gray-700 mb-6">Build nights run approximately every two weeks at DIYode Community Workshop. They're social, low-pressure, and open to all skill levels. Pizza is provided.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-brand-forest mb-3">What to expect:</h3>
+                        <ul class="custom-list text-gray-700 space-y-2">
+                            <li>A brief welcome and energy check-in at the start</li>
+                            <li>Station assignments based on your energy level and skills</li>
+                            <li>2 hours of building, assembling, or supporting</li>
+                            <li>15 minutes of cleanup and restocking</li>
+                            <li>A quick logbook update and wrap-up</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-brand-forest mb-3">Stations:</h3>
+                        <ul class="custom-list text-gray-700 space-y-2">
+                            <li><strong>Print monitoring:</strong> watching the printers, catching failures</li>
+                            <li><strong>Assembly:</strong> following grab-and-go kits to build devices</li>
+                            <li><strong>Electronics:</strong> soldering, wiring, testing</li>
+                            <li><strong>Post-processing:</strong> sanding, finishing, hardware installation</li>
+                            <li><strong>Documentation:</strong> photographing builds, updating the logbook</li>
+                            <li><strong>QA and packaging:</strong> testing devices, packaging with instructions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-gray-100 p-5 rounded-lg border border-gray-300">
+                    <h3 class="font-heading font-bold text-lg text-brand-dark mb-2"><i class="fa-solid fa-box-open text-brand-gold mr-2"></i>Grab-and-go kits & The In-Progress Bin</h3>
+                    <p class="text-sm text-gray-700 mb-3"><strong>Grab-and-go kits:</strong> These are pre-prepped build packages. Everything you need to complete a device is in the kit — printed parts, hardware, instructions, and a QA checklist. You don't need to source anything or make decisions. Just follow the steps.</p>
+                    <p class="text-sm text-gray-700"><strong>In-Progress Bin:</strong> If you start a kit and don't finish it, put it in the In-Progress Bin with a sticky note saying what's done and what's next. Someone else can pick it up at the next build night.</p>
+                </div>
+            </section>
+
+            <section class="avoid-break">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-4 border-b-2 border-gray-100 pb-2">Volunteer Roles</h2>
+                <p class="text-gray-700 mb-6">You don't need to commit to a single role — you can try different stations and find what works for you.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                    <div class="border-l-4 border-brand-green pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">Designer</h4>
+                        <p class="text-sm text-gray-600">Creates/adapts device designs in CAD software. Prepares STL files. Documents design decisions.</p>
+                    </div>
+                    <div class="border-l-4 border-brand-blue pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">Printer Operator</h4>
+                        <p class="text-sm text-gray-600">Manages the print queue, monitors active prints, logs completed prints. Maintains filament.</p>
+                    </div>
+                    <div class="border-l-4 border-brand-gold pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">Assembler</h4>
+                        <p class="text-sm text-gray-600">Follows grab-and-go kits to assemble devices. Yellow/Green energy. No prior experience needed.</p>
+                    </div>
+                    <div class="border-l-4 border-brand-pink pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">Electronics Builder</h4>
+                        <p class="text-sm text-gray-600">Solders connections, assembles circuit boards, tests electronics. We will teach you!</p>
+                    </div>
+                    <div class="border-l-4 border-gray-500 pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">Woodworker</h4>
+                        <p class="text-sm text-gray-600">Builds wooden components. Experience with basic woodworking tools required.</p>
+                    </div>
+                    <div class="border-l-4 border-brand-forest pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">Documenter</h4>
+                        <p class="text-sm text-gray-600">Photographs builds, writes instructions, updates the logbook. Great for detail-oriented volunteers.</p>
+                    </div>
+                    <div class="border-l-4 border-red-500 pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">QA Tester</h4>
+                        <p class="text-sm text-gray-600">Tests completed devices against the QA checklist before packaging.</p>
+                    </div>
+                    <div class="border-l-4 border-purple-500 pl-4">
+                        <h4 class="font-heading font-bold text-brand-dark text-lg">Organizer</h4>
+                        <p class="text-sm text-gray-600">Restocks supplies, labels components, keeps workshop tidy. Perfect for Red/Yellow energy.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-break-before">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-4 border-b-2 border-gray-100 pb-2">Documentation & Logbook</h2>
+                <p class="text-lg text-gray-700 mb-4">Documentation is one of the most important things we do. A device that isn't documented can't be improved, replicated, or trusted.</p>
+                
+                <div class="bg-[#FFFDF0] border border-[#FDE047] p-6 rounded-lg shadow-sm">
+                    <h3 class="font-heading font-bold text-xl mb-3 flex items-center gap-2"><i class="fa-solid fa-book-open text-brand-gold"></i> The Zine Logbook</h3>
+                    <p class="text-sm text-gray-700 mb-4">Every device build gets a logbook entry. The logbook is a physical zine-style booklet kept at the workshop. When you complete a build (or a partial build), fill in your entry:</p>
+                    <ul class="grid grid-cols-2 gap-2 text-sm text-gray-800 font-bold mb-4 ml-6 list-disc marker:text-brand-gold">
+                        <li>Device name and version</li>
+                        <li>Your name(s)</li>
+                        <li>Date started / date completed</li>
+                        <li>Print time & Assembly time</li>
+                        <li>Any issues encountered</li>
+                        <li>QA result (pass/fail)</li>
+                        <li>Notes for the next builder</li>
+                    </ul>
+                    <p class="text-sm text-gray-700 border-t border-[#FEF08A] pt-3"><strong>Why it matters:</strong> The logbook is how we track what we've built, catch recurring problems, and improve our designs over time. It's also how we report to our grant funder.</p>
+                </div>
+            </section>
+
+            <section class="avoid-break">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-4 border-b-2 border-gray-100 pb-2">Safety & Workspace Guidelines</h2>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex gap-3"><i class="fa-solid fa-triangle-exclamation text-brand-pink mt-1"></i> <div><strong>3D printers:</strong> Do not touch a print in progress. If a print fails, note it in the print log and flag it for the printer operator.</div></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-fire text-brand-pink mt-1"></i> <div><strong>Soldering:</strong> Use the fume extractor. Let the iron cool before putting it away. Never leave a hot iron unattended.</div></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-hammer text-brand-pink mt-1"></i> <div><strong>Woodworking tools:</strong> Only use tools you've been trained on. Ask before using unfamiliar equipment.</div></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-flask text-brand-pink mt-1"></i> <div><strong>Chemicals (acetone, adhesives):</strong> Use in ventilated areas. Store in designated locations.</div></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-ear-listen text-brand-pink mt-1"></i> <div><strong>Sensory considerations:</strong> Keep noise levels reasonable. Avoid strong scents. Overhead lighting can be adjusted; ask if you need it changed.</div></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-hand-holding-hand text-brand-pink mt-1"></i> <div><strong>Ask for help:</strong> If you're unsure about anything, ask. There are no stupid questions here.</div></li>
+                </ul>
+            </section>
+
+            <section class="avoid-break bg-brand-light p-6 rounded-lg border border-gray-200">
+                <h2 class="font-heading font-extrabold text-2xl text-brand-dark mb-2">Distributed Manufacturing</h2>
+                <p class="text-gray-700 mb-4">Do you have a 3D printer at home? You can contribute to CTRL+Access without coming to build nights.</p>
+                <ol class="list-decimal ml-5 space-y-2 text-sm text-gray-700 mb-4 font-bold">
+                    <li>Kait or a designated lead prepares a microSD card with sliced files, print settings, and a print log sheet</li>
+                    <li>You take the card home, print the parts, and log the print</li>
+                    <li>You return the parts to the workshop at the next build night or arrange a drop-off</li>
+                    <li>Parts are inspected, logged, and added to the parts inventory</li>
+                </ol>
+                <p class="text-sm text-gray-600 italic">All distributed prints use the same version-controlled files as in-workshop prints. You'll always know exactly what you're printing and why.</p>
+            </section>
+
+            <section class="page-break-before">
+                <h2 class="font-heading font-extrabold text-3xl text-brand-dark mb-4 border-b-2 border-gray-100 pb-2">FAQ</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-forest">Do I need experience to volunteer?</h4>
+                        <p class="text-sm text-gray-700">No. We welcome volunteers at all skill levels. We'll match you to tasks that fit your skills and energy.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-forest">How often do build nights happen?</h4>
+                        <p class="text-sm text-gray-700">Approximately every two weeks. We'll send reminders via email or our community channel.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-forest">What if I can only come occasionally?</h4>
+                        <p class="text-sm text-gray-700">That's fine. We appreciate every contribution, however frequent. Just let us know when you're coming so we can plan.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-forest">What if I have an accessibility need?</h4>
+                        <p class="text-sm text-gray-700">Tell us. We'll do our best to accommodate. DIYode is designed to be an accessible space; we want it to work for you.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-forest">Can I bring a friend?</h4>
+                        <p class="text-sm text-gray-700">Yes! New volunteers are always welcome. Have them fill out the sign-up form before their first build night.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-lg text-brand-forest">Can I suggest a new device to build?</h4>
+                        <p class="text-sm text-gray-700">Absolutely. Talk to Kait or fill out a Device Brainstorm Sheet (available in the Worksheet Packet).</p>
+                    </div>
+                    <div class="col-span-1 md:col-span-2">
+                        <h4 class="font-heading font-bold text-lg text-brand-forest">What happens to the devices we build?</h4>
+                        <p class="text-sm text-gray-700">They go to people with disabilities in our region — through community partners like KidsAbility, the Guelph Wellington Seniors Association, and the Guelph Public Library, or directly to individuals referred through Makers Making Change.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="avoid-break border-t-4 border-brand-dark pt-8 pb-4">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl text-brand-dark mb-2">Contact & Resources</h2>
+                        <p class="text-brand-forest font-bold">Kait Sullivan, Project Lead</p>
+                        <p class="text-gray-600 text-sm mb-3">kait@diyode.com | Guelph, Ontario</p>
+                        
+                        <div class="text-sm text-gray-700 space-y-1">
+                            <p><strong>DIYode Community Workshop:</strong> Guelph, Ontario</p>
+                            <p><strong>Makers Making Change:</strong> makersmakingchange.com</p>
+                            <p><strong>GitHub:</strong> github.com/kaitsulliv-svg/CTRL-Access</p>
+                            <p><strong>Project Board:</strong> ctrl-access-diyode.monday.com</p>
+                        </div>
+                    </div>
+                    <div class="bg-brand-dark text-white p-6 rounded-xl max-w-sm text-center shadow-lg transform rotate-1">
+                        <i class="fa-solid fa-heart text-brand-pink text-3xl mb-3"></i>
+                        <p class="font-heading font-bold text-lg leading-tight">Thank you for being part of this. What we're building matters — and we couldn't do it without you.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>

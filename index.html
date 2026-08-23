@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTRL+Access | DIYode Community Workshop</title>
+<link rel="stylesheet" href="brand/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Roboto+Slab:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--cta-font-body);
+    color: var(--cta-charcoal);
+    background: var(--cta-ivory);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 1.5rem; }
+
+  header {
+    background: var(--cta-forest);
+    color: #fff;
+    padding: 3.5rem 0 3rem;
+  }
+  header img {
+    height: 62px;
+    display: block;
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+  }
+  header h1 {
+    font-family: var(--cta-font-display);
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .tag {
+    font-family: var(--cta-font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #9FD4A6;
+    margin-top: 0.5rem;
+  }
+  header p.lede {
+    margin-top: 1.25rem;
+    max-width: 46ch;
+    font-size: 1.05rem;
+    color: #D6E5DA;
+    font-weight: 300;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--cta-border);
+    border-top: 3px solid var(--cta-diyode-green);
+  }
+  .stat { background: #fff; padding: 1.5rem 1.25rem; }
+  .stat .n {
+    font-family: var(--cta-font-display);
+    font-size: 2rem; font-weight: 700;
+    color: var(--cta-forest); line-height: 1;
+  }
+  .stat .l {
+    font-family: var(--cta-font-ui);
+    font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #7A7A7C; margin-top: 0.4rem;
+  }
+
+  section { padding: 3rem 0; }
+  h2 {
+    font-family: var(--cta-font-display);
+    color: var(--cta-forest);
+    font-size: 1.35rem; font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .sub { color: #75757A; font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+  a.card {
+    display: block; text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--cta-border);
+    border-left: 3px solid var(--cta-diyode-green);
+    border-radius: var(--cta-radius);
+    padding: 1.15rem 1.25rem;
+    transition: transform .14s ease, box-shadow .14s ease;
+  }
+  a.card:hover { transform: translateY(-2px); box-shadow: var(--cta-shadow); }
+  a.card .t {
+    font-family: var(--cta-font-display);
+    font-weight: 700; color: var(--cta-forest);
+    font-size: 0.98rem; margin-bottom: 0.3rem;
+  }
+  a.card .d { font-size: 0.84rem; color: #6E6E73; line-height: 1.5; }
+
+  .callout {
+    background: #fff;
+    border-radius: var(--cta-radius);
+    border: 1px solid var(--cta-border);
+    border-left: 3px solid var(--cta-magenta);
+    padding: 1.5rem;
+  }
+  .callout h3 { font-family: var(--cta-font-display); color: var(--cta-forest); font-size: 1.05rem; margin-bottom: .4rem; }
+
+  footer {
+    background: var(--cta-charcoal); color: #C9C9CC;
+    padding: 2.5rem 0; font-size: 0.85rem;
+  }
+  footer a { color: #9FD4A6; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="brand/logo/CTAlogo.png" alt="CTRL+Access">
+    <h1>CTRL+Access</h1>
+    <div class="tag">Design &bull; Build &bull; Include</div>
+    <p class="lede">Open-source assistive technology, designed, built, and given away free in Guelph, Ontario.</p>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="n">114</div><div class="l">Devices built</div></div>
+  <div class="stat"><div class="n">16</div><div class="l">Device types</div></div>
+  <div class="stat"><div class="n">105</div><div class="l">Ready to distribute</div></div>
+  <div class="stat"><div class="n">92%</div><div class="l">QA pass rate</div></div>
+  <div class="stat"><div class="n">$0</div><div class="l">Cost to recipients</div></div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2>Documentation</h2>
+  <div class="sub">Everything that runs the program.</div>
+  <div class="grid">
+    <a class="card" href="docs/OPERATIONS.md"><div class="t">Operations</div><div class="d">How the program runs, build nights, QA, distribution.</div></a>
+    <a class="card" href="docs/VOLUNTEER-GUIDE.md"><div class="t">Volunteer Guide</div><div class="d">Onboarding, safety, what a shift actually looks like.</div></a>
+    <a class="card" href="docs/DEVICES.md"><div class="t">Device Library</div><div class="d">Catalogue, print settings, QA checklist.</div></a>
+    <a class="card" href="docs/BUDGET.md"><div class="t">Budget</div><div class="d">Grant tracker. $455 remaining of $3,000.</div></a>
+    <a class="card" href="docs/SPONSORSHIP.md"><div class="t">Sponsorship</div><div class="d">Tiers, current sponsors, the pitch.</div></a>
+    <a class="card" href="docs/PARTNERS.md"><div class="t">Partners</div><div class="d">Community partners and where each stands.</div></a>
+    <a class="card" href="docs/BRAND.md"><div class="t">Brand</div><div class="d">Colour, type, logo, voice.</div></a>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <h2>Tools</h2>
+  <div class="sub">Open these in a browser.</div>
+  <div class="grid">
+    <a class="card" href="web/ctrl-access-dashboard.html"><div class="t">Dashboard</div><div class="d">Program overview and device library browser.</div></a>
+    <a class="card" href="web/ctrl-access-command-center.html"><div class="t">Command Center</div><div class="d">Working view across all tracks.</div></a>
+    <a class="card" href="web/ctrl-access-volunteer-hub.html"><div class="t">Volunteer Hub</div><div class="d">Volunteer-facing landing page.</div></a>
+    <a class="card" href="web/binder/00-index.html"><div class="t">Binder</div><div class="d">Print-ready pages, sections 00 to 08.</div></a>
+    <a class="card" href="web/diyode-mmc-device-update-aug13.html"><div class="t">MMC Update</div><div class="d">Production report, August 13 snapshot.</div></a>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="callout">
+    <h3>Next build night: September 10, 7 to 9 PM</h3>
+    <p style="font-size:0.9rem;color:#5F5F63">DIYode Community Workshop, 700 York Rd, Guelph. Open to anyone. No experience needed, no membership needed. Food provided by Lost Aviator Coffee and Miijidaa.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:#fff;font-family:var(--cta-font-display)">CTRL+Access</strong> at DIYode Community Workshop<br>
+    700 York Rd, Guelph, Ontario<br>
+    Kait Sullivan, Project Lead &bull; <a href="mailto:kait@diyode.com">kait@diyode.com</a><br><br>
+    <span style="font-size:0.78rem;color:#94949A">Funded by Makers Making Change, Clubs That Care. Device designs from the <a href="https://github.com/makersmakingchange">MMC open-source library</a>.</span>
+  </div>
+</footer>
+
+</body>
+</html>

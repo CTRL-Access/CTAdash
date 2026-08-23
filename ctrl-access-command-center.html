@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command Center — CTRL+Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #004E27; --green: #449B46; --pink: #D91B5D;
+    --gold: #D8A928; --blue: #214BA6; --red: #C82026;
+    --card: #E7E9EB; --dark: #2E2E2E; --white: #ffffff;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  body{background:var(--forest);color:var(--dark);font-family:'Roboto Slab',serif;margin:0;min-height:100vh;}
+  h1,h2,h3,h4{font-family:'Nunito',sans-serif;}
+  .accent-bar{height:8px;background:var(--green);position:fixed;top:0;left:0;right:0;z-index:1000;}
+
+  /* Sticky jump nav */
+  nav{background:var(--dark);position:sticky;top:8px;z-index:999;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4);}
+  .nav-logo{color:var(--white);font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;margin-right:10px;white-space:nowrap;}
+  nav a{color:var(--white);text-decoration:none;font-family:'Nunito',sans-serif;font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:20px;background:rgba(255,255,255,.08);white-space:nowrap;}
+  nav a:hover{background:rgba(255,255,255,.18);}
+
+  .wrapper{max-width:980px;margin:0 auto;padding:24px 20px 60px;}
+
+  /* Focus hero */
+  .hero{background:linear-gradient(135deg,var(--forest),#00351b);border:2px solid var(--green);border-radius:16px;padding:24px 26px;margin-bottom:22px;color:var(--white);}
+  .hero-eyebrow{font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+  .hero-date{font-size:1rem;opacity:.85;margin-bottom:16px;}
+  .focus-label{font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+  .focus-input{width:100%;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);border-radius:10px;padding:14px 16px;color:var(--white);font-family:'Nunito',sans-serif;font-weight:700;font-size:1.15rem;resize:vertical;min-height:52px;}
+  .focus-input::placeholder{color:rgba(255,255,255,.55);font-weight:600;}
+  .focus-input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.14);}
+  .save-hint{font-size:.75rem;opacity:.6;margin-top:6px;}
+
+  /* Section shell */
+  .section{background:var(--card);border-radius:14px;margin-bottom:16px;overflow:hidden;scroll-margin-top:80px;}
+  .section-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;user-select:none;}
+  .section-head:hover{background:#dcdfe2;}
+  .section-title{display:flex;align-items:center;gap:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1.1rem;color:var(--dark);}
+  .section-emoji{font-size:1.3rem;}
+  .chevron{font-size:.9rem;color:#666;transition:transform .2s;}
+  .section.open .chevron{transform:rotate(90deg);}
+  .section-body{display:none;padding:0 20px 20px;}
+  .section.open .section-body{display:block;}
+  .section-sub{font-size:.82rem;color:#555;font-style:italic;margin-bottom:14px;}
+
+  /* KPI strip */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+  @media (max-width:700px){.kpi-grid{grid-template-columns:repeat(2,1fr);}}
+  .kpi{background:var(--white);border-radius:12px;padding:14px;text-align:left;}
+  .kpi-label{font-family:'Nunito',sans-serif;font-weight:800;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#666;margin-bottom:6px;}
+  .kpi-row{display:flex;align-items:baseline;gap:4px;}
+  .kpi-input{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.3rem;color:var(--dark);border:none;background:transparent;width:64px;padding:0;}
+  .kpi-input:focus{outline:none;border-bottom:2px solid var(--green);}
+  .kpi-static{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.3rem;}
+  .kpi-goal{font-size:.72rem;color:#888;}
+  .bar-track{background:#d7dade;border-radius:99px;height:7px;margin-top:8px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:99px;}
+
+  /* Checklist */
+  .checklist{list-style:none;margin:0;padding:0;}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #d5d8db;font-size:.95rem;}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist input[type=checkbox]{width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:var(--green);cursor:pointer;}
+  .checklist label{cursor:pointer;line-height:1.4;}
+  .checklist input:checked + label{text-decoration:line-through;color:#888;}
+  .reset-note{font-size:.72rem;color:#777;margin-top:10px;}
+
+  /* Pills */
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .pill{font-family:'Nunito',sans-serif;font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:20px;color:#fff;}
+  .pill-green{background:var(--green);} .pill-gold{background:var(--gold);color:var(--dark);} .pill-blue{background:var(--blue);}
+  .pill-red{background:var(--red);} .pill-grey{background:#888;} .pill-pink{background:var(--pink);}
+
+  /* Table-lite */
+  .mini-table{width:100%;border-collapse:collapse;font-size:.88rem;}
+  .mini-table th{text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:.72rem;text-transform:uppercase;color:#666;padding:6px 8px;border-bottom:2px solid #ccc;}
+  .mini-table td{padding:8px;border-bottom:1px solid #ddd;}
+
+  /* Link grid */
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+  .link-btn{display:block;background:var(--white);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--dark);font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;border-left:4px solid var(--green);transition:transform .1s;}
+  .link-btn:hover{transform:translateY(-2px);background:#f5f5f5;}
+  .link-btn .sub{display:block;font-family:'Roboto Slab',serif;font-weight:400;font-size:.72rem;color:#777;margin-top:2px;}
+
+  textarea.notes{width:100%;min-height:90px;border:1px solid #bbb;border-radius:8px;padding:10px;font-family:'Roboto Slab',serif;font-size:.9rem;resize:vertical;}
+
+  footer{background:var(--dark);color:var(--white);padding:20px 24px;text-align:center;font-size:.8rem;}
+  footer a{color:var(--gold);text-decoration:none;}
+  .status-msg{font-size:.72rem;color:#0a7a0a;height:14px;margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="accent-bar"></div>
+<nav>
+  <span class="nav-logo">CTRL+Access</span>
+  <a href="#focus">🎯 Focus</a>
+  <a href="#stats">📊 Stats</a>
+  <a href="#daily">✅ Daily</a>
+  <a href="#weekly">🗓️ Weekly</a>
+  <a href="#devices">🔧 Devices</a>
+  <a href="#budget">💰 Budget</a>
+  <a href="#volunteers">👥 Volunteers</a>
+  <a href="#sponsorship">🤝 Sponsors</a>
+  <a href="#links">📚 All Tools</a>
+</nav>
+
+<div class="wrapper">
+
+  <!-- HERO / TODAY'S FOCUS -->
+  <div class="hero" id="focus">
+    <div class="hero-eyebrow">CTRL+Access @ DIYode — Work Day Command Center</div>
+    <div class="hero-date" id="todayDate">Loading date…</div>
+    <div class="focus-label">🎯 The one thing that matters most today</div>
+    <textarea class="focus-input" id="focusInput" placeholder="e.g. Finish QA on Device #14 and log hours for last night's build session"></textarea>
+    <div class="save-hint" id="focusStatus">Saved automatically as you type.</div>
+  </div>
+
+  <!-- QUICK STATS -->
+  <div class="section open" id="stats">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">📊</span>Quick Stats</div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="section-sub">Update these as things change — everything else on this page builds off them.</div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Budget Spent</div>
+          <div class="kpi-row">$<input class="kpi-input" id="kpiSpent" type="number" step="0.01" value="1791.12"></div>
+          <div class="kpi-goal">of $3,000.00 grant</div>
+          <div class="bar-track"><div class="bar-fill" id="barSpent" style="background:var(--green);"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Devices Built</div>
+          <div class="kpi-row"><input class="kpi-input" id="kpiDevices" type="number" value="13"><span class="kpi-goal">&nbsp;/ 20</span></div>
+          <div class="kpi-goal">MMC grant requirement</div>
+          <div class="bar-track"><div class="bar-fill" id="barDevices" style="background:var(--blue);"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Volunteers Engaged</div>
+          <div class="kpi-row"><input class="kpi-input" id="kpiVolunteers" type="number" value="3"><span class="kpi-goal">&nbsp;/ 10</span></div>
+          <div class="kpi-goal">goal: 10+ volunteers</div>
+          <div class="bar-track"><div class="bar-fill" id="barVolunteers" style="background:var(--pink);"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Open Action Items</div>
+          <div class="kpi-row"><input class="kpi-input" id="kpiActions" type="number" value="42"></div>
+          <div class="kpi-goal">across all boards</div>
+          <div class="bar-track"><div class="bar-fill" id="barActions" style="background:var(--gold);width:100%;"></div></div>
+        </div>
+      </div>
+      <div class="status-msg" id="statsStatus"></div>
+    </div>
+  </div>
+
+  <!-- DAILY CHECKLIST -->
+  <div class="section open" id="daily">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">✅</span>Daily Checklist <span style="font-weight:400;font-size:.75rem;color:#666;">(5–10 min)</span></div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="dailyList">
+        <li><input type="checkbox" id="d1"><label for="d1">Update volunteer records — status, availability, hours, linked devices</label></li>
+        <li><input type="checkbox" id="d2"><label for="d2">Scan device records for anything stuck / needing volunteer support</label></li>
+        <li><input type="checkbox" id="d3"><label for="d3">Log any build-night sign-ins or hours from yesterday</label></li>
+        <li><input type="checkbox" id="d4"><label for="d4">Enter any purchases/receipts into the Budget tracker</label></li>
+        <li><input type="checkbox" id="d5"><label for="d5">Check sponsorship inbox for replies needing a follow-up</label></li>
+        <li><input type="checkbox" id="d6"><label for="d6">Post a coordination note on any device/volunteer record that moved</label></li>
+      </ul>
+      <div class="reset-note">Resets automatically at midnight — checking these off only affects today.</div>
+    </div>
+  </div>
+
+  <!-- WEEKLY CHECKLIST -->
+  <div class="section" id="weekly">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">🗓️</span>Weekly Checklist <span style="font-weight:400;font-size:.75rem;color:#666;">(10–20 min)</span></div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <ul class="checklist" id="weeklyList">
+        <li><input type="checkbox" id="w1"><label for="w1">Review Volunteers board — mark active vs. inactive</label></li>
+        <li><input type="checkbox" id="w2"><label for="w2">Update skills, email, phone details as needed</label></li>
+        <li><input type="checkbox" id="w3"><label for="w3">Reconcile spending on the Budget tracker against receipts</label></li>
+        <li><input type="checkbox" id="w4"><label for="w4">Review Sponsorship outreach tracker and send due follow-ups</label></li>
+        <li><input type="checkbox" id="w5"><label for="w5">Update the Device Library with any new build progress</label></li>
+        <li><input type="checkbox" id="w6"><label for="w6">Commit/back up docs and photos to the GitHub repo &amp; Drive</label></li>
+        <li><input type="checkbox" id="w7"><label for="w7">Skim the Consolidated Project Report — flag anything drifting off track</label></li>
+      </ul>
+      <div class="reset-note">Resets automatically every Monday.</div>
+    </div>
+  </div>
+
+  <!-- DEVICES -->
+  <div class="section" id="devices">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">🔧</span>Device Build Snapshot</div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="section-sub">Full build records, QA checklists, and the MMC catalog live in the Device Library &amp; QA tools (see All Tools below).</div>
+      <div class="pill-row">
+        <span class="pill pill-green">Complete: 13</span>
+        <span class="pill pill-gold">In Progress: —</span>
+        <span class="pill pill-blue">Not Started: —</span>
+        <span class="pill pill-grey">Goal: 20</span>
+      </div>
+      <textarea class="notes" id="deviceNotes" placeholder="Notes on current builds, blockers, parts needed…"></textarea>
+    </div>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="section" id="budget">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">💰</span>Budget Snapshot</div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <table class="mini-table">
+        <tr><th>Funder</th><td>Makers Making Change — Clubs That Care</td></tr>
+        <tr><th>Grant Total</th><td>$3,000.00 CAD</td></tr>
+        <tr><th>Spent</th><td>$1,791.12</td></tr>
+        <tr><th>Remaining</th><td>$1,208.88</td></tr>
+        <tr><th>Project Lead</th><td>Kait Sullivan — <a href="mailto:kait@diyode.com">kait@diyode.com</a></td></tr>
+      </table>
+      <div class="section-sub" style="margin-top:12px;">Full expense log with running totals is in the Budget Tracker (see All Tools).</div>
+    </div>
+  </div>
+
+  <!-- VOLUNTEERS -->
+  <div class="section" id="volunteers">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">👥</span>Volunteers Snapshot</div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <table class="mini-table">
+        <thead><tr><th>Name</th><th>Contribution</th><th>Hours</th></tr></thead>
+        <tbody>
+          <tr><td>Kait</td><td>Program Lead</td><td>—</td></tr>
+          <tr><td>Kass</td><td>—</td><td>—</td></tr>
+          <tr><td>Patrick</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="section-sub" style="margin-top:10px;">Sign-in log and skill map with full form are in the Volunteers tool (see All Tools).</div>
+    </div>
+  </div>
+
+  <!-- SPONSORSHIP -->
+  <div class="section" id="sponsorship">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">🤝</span>Sponsorship Pipeline</div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="pill-row">
+        <span class="pill pill-grey">Sent</span>
+        <span class="pill pill-gold">Follow-up Due</span>
+        <span class="pill pill-green">Confirmed</span>
+        <span class="pill pill-red">Declined</span>
+        <span class="pill pill-blue">In Discussion</span>
+      </div>
+      <div class="section-sub">Wish list, outreach tracker, and email templates are in the Sponsorship tool (see All Tools).</div>
+    </div>
+  </div>
+
+  <!-- ALL TOOLS -->
+  <div class="section open" id="links">
+    <div class="section-head" onclick="toggleSection(this)">
+      <div class="section-title"><span class="section-emoji">📚</span>All Tools &amp; Artifacts</div>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="section-sub">Keep this file in the same folder as your dashboard pages so these links work — or open them directly from Drive/GitHub.</div>
+      <div class="link-grid">
+        <a class="link-btn" href="01-overview.html">Overview<span class="sub">KPIs &amp; grant summary</span></a>
+        <a class="link-btn" href="02-volunteers.html">Volunteers<span class="sub">Sign-in log, skill map</span></a>
+        <a class="link-btn" href="03-device-library.html">Device Library<span class="sub">Builds &amp; MMC catalog</span></a>
+        <a class="link-btn" href="04-qa-operations.html">QA &amp; Operations<span class="sub">Device QA, inventory</span></a>
+        <a class="link-btn" href="05-budget.html">Budget Tracker<span class="sub">Expense log</span></a>
+        <a class="link-btn" href="06-sponsorship.html">Sponsorship<span class="sub">Outreach &amp; templates</span></a>
+        <a class="link-btn" href="07-resources.html">Resources<span class="sub">Reference docs</span></a>
+        <a class="link-btn" href="08-printables.html">Printables<span class="sub">Print-ready sheets</span></a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  CTRL+Access @ DIYode · Guelph, Ontario · <a href="mailto:kait@diyode.com">kait@diyode.com</a> · Supported by Makers Making Change — Clubs That Care
+</footer>
+
+<script>
+  // ---------- date ----------
+  document.getElementById('todayDate').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  function todayKey(){ return new Date().toISOString().slice(0,10); }
+  function weekKey(){
+    const d = new Date();
+    const day = d.getDay(); // 0 Sun..6 Sat
+    const monday = new Date(d);
+    monday.setDate(d.getDate() - ((day+6)%7));
+    return monday.toISOString().slice(0,10);
+  }
+
+  // ---------- section toggle ----------
+  function toggleSection(headEl){
+    headEl.parentElement.classList.toggle('open');
+  }
+
+  // ---------- generic debounce ----------
+  function debounce(fn, ms){
+    let t;
+    return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn(...args), ms); };
+  }
+
+  async function safeSet(key, value){
+    try { await window.storage.set(key, JSON.stringify(value), false); return true; }
+    catch(e){ console.error('storage set failed', key, e); return false; }
+  }
+  async function safeGet(key){
+    try { const r = await window.storage.get(key, false); return r ? JSON.parse(r.value) : null; }
+    catch(e){ return null; }
+  }
+
+  // ---------- Focus box ----------
+  const focusInput = document.getElementById('focusInput');
+  const focusStatus = document.getElementById('focusStatus');
+  (async () => {
+    const key = 'focus:' + todayKey();
+    const saved = await safeGet(key);
+    if (saved) focusInput.value = saved;
+  })();
+  focusInput.addEventListener('input', debounce(async () => {
+    focusStatus.textContent = 'Saving…';
+    const ok = await safeSet('focus:' + todayKey(), focusInput.value);
+    focusStatus.textContent = ok ? 'Saved.' : 'Could not save — check connection.';
+  }, 500));
+
+  // ---------- Stats (persist, no daily reset) ----------
+  const statFields = [
+    {id:'kpiSpent', key:'stat:spent'},
+    {id:'kpiDevices', key:'stat:devices'},
+    {id:'kpiVolunteers', key:'stat:volunteers'},
+    {id:'kpiActions', key:'stat:actions'},
+  ];
+  function refreshBars(){
+    const spent = parseFloat(document.getElementById('kpiSpent').value)||0;
+    document.getElementById('barSpent').style.width = Math.min((spent/3000)*100,100)+'%';
+    const devices = parseFloat(document.getElementById('kpiDevices').value)||0;
+    document.getElementById('barDevices').style.width = Math.min((devices/20)*100,100)+'%';
+    const vols = parseFloat(document.getElementById('kpiVolunteers').value)||0;
+    document.getElementById('barVolunteers').style.width = Math.min((vols/10)*100,100)+'%';
+  }
+  (async () => {
+    for (const f of statFields){
+      const v = await safeGet(f.key);
+      if (v !== null) document.getElementById(f.id).value = v;
+    }
+    refreshBars();
+  })();
+  statFields.forEach(f=>{
+    document.getElementById(f.id).addEventListener('input', debounce(async (e)=>{
+      await safeSet(f.key, e.target.value);
+      refreshBars();
+      const s = document.getElementById('statsStatus');
+      s.textContent = 'Saved.'; setTimeout(()=>s.textContent='',1200);
+    }, 400));
+  });
+
+  // ---------- Checklists with auto-reset ----------
+  function wireChecklist(ids, keyPrefix, periodKeyFn){
+    ids.forEach(id => {
+      const box = document.getElementById(id);
+      (async () => {
+        const stateKey = keyPrefix + ':' + periodKeyFn() + ':' + id;
+        const v = await safeGet(stateKey);
+        box.checked = !!v;
+      })();
+      box.addEventListener('change', async () => {
+        await safeSet(keyPrefix + ':' + periodKeyFn() + ':' + id, box.checked);
+      });
+    });
+  }
+  wireChecklist(['d1','d2','d3','d4','d5','d6'], 'daily', todayKey);
+  wireChecklist(['w1','w2','w3','w4','w5','w6','w7'], 'weekly', weekKey);
+
+  // ---------- free-text notes ----------
+  const deviceNotes = document.getElementById('deviceNotes');
+  (async () => { const v = await safeGet('notes:devices'); if (v) deviceNotes.value = v; })();
+  deviceNotes.addEventListener('input', debounce(()=>safeSet('notes:devices', deviceNotes.value), 500));
+</script>
+</body>
+</html>

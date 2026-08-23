@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTRL+Access — Volunteer Hub Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --green: #449E48;
+    --forest: #005028;
+    --deep: #024E27;
+    --charcoal: #2D2D2D;
+    --ivory: #E7E8EA;
+    --magenta: #D61C5D;
+    --yellow: #D4A017;
+    --white: #FFFFFF;
+    --shadow: 0 2px 12px rgba(0,0,0,0.10);
+    --shadow-lg: 0 6px 28px rgba(0,0,0,0.14);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  h1,h2,h3,h4,h5 { font-family: 'Nunito', sans-serif; font-weight: 800; }
+  a { color: var(--forest); text-decoration: none; }
+  a:hover { color: var(--green); text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== NAV ===== */
+  .top-nav {
+    background: var(--deep);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .top-nav .brand {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .top-nav .brand span { color: var(--green); }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.82);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); text-decoration: none; }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3rem 0; }
+  section:nth-child(even) { background: var(--white); }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+  .section-header .icon {
+    width: 40px; height: 40px;
+    background: var(--green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    color: var(--deep);
+    line-height: 1.2;
+  }
+  .section-header p {
+    font-size: 0.88rem;
+    color: #666;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.4rem;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  /* ===== BADGES ===== */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .badge-daily { background: #e8f5e9; color: #2e7d32; }
+  .badge-switch { background: #e3f2fd; color: #1565c0; }
+  .badge-joystick { background: #f3e5f5; color: #6a1b9a; }
+  .badge-toy { background: #fff8e1; color: #e65100; }
+  .badge-mount { background: #fce4ec; color: #880e4f; }
+  .badge-edu { background: #e0f2f1; color: #00695c; }
+  .badge-role { background: var(--ivory); color: var(--forest); border: 1px solid #c5e0c7; }
+  .badge-status-active { background: #e8f5e9; color: #2e7d32; }
+  .badge-status-discussion { background: #fff8e1; color: #e65100; }
+  .badge-status-received { background: #e3f2fd; color: #1565c0; }
+  .badge-status-open { background: #fce4ec; color: #880e4f; }
+  .badge-status-sent { background: #f3e5f5; color: #6a1b9a; }
+
+  /* ===== PROGRESS BARS ===== */
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+  }
+  .progress-track {
+    background: var(--ivory);
+    border-radius: 20px;
+    height: 18px;
+    overflow: hidden;
+    border: 1px solid #d0d0d0;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.8s ease;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+  }
+  .progress-green { background: linear-gradient(90deg, var(--forest), var(--green)); }
+  .progress-yellow { background: linear-gradient(90deg, #b8860b, var(--yellow)); }
+
+  /* ===== PHOTO PLACEHOLDER ===== */
+  .photo-placeholder {
+    background: linear-gradient(135deg, #e0e0e0 0%, #c8c8c8 100%);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 0.8rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    text-align: center;
+    padding: 1rem;
+    border: 2px dashed #bbb;
+    gap: 0.5rem;
+  }
+  .photo-placeholder .ph-icon { font-size: 2rem; opacity: 0.5; }
+
+  /* ===== PRINT ===== */
+  @media print {
+    .top-nav { display: none; }
+    body { background: white; font-size: 11pt; }
+    section { padding: 1.2rem 0; page-break-inside: avoid; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+    a { color: var(--forest) !important; }
+    .no-print { display: none !important; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .top-nav { padding: 0 1rem; }
+    section { padding: 2rem 0; }
+    .container { padding: 0 1rem; }
+  }
+  @media (max-width: 900px) {
+    header .container > div:first-child { grid-template-columns: 1fr !important; }
+    #grant .container > div:last-child,
+    #resources .container > div:last-child,
+    #build-nights .container > div:last-child,
+    footer .container > div:first-child { grid-template-columns: 1fr !important; }
+  }
+  /* ===== HOVER STATES FOR FILTER BUTTONS ===== */
+  .filter-btn:hover { opacity: 0.85; }
+  /* ===== TABLE ROW HOVER ===== */
+  #device-tbody tr:hover { background: #f0f7f0 !important; }
+  /* ===== SMOOTH SCROLL OFFSET ===== */
+  [id] { scroll-margin-top: 60px; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="brand"><span>CTRL</span>+Access</div>
+  <ul class="nav-links">
+    <li><a href="#volunteers">Volunteers</a></li>
+    <li><a href="#devices">Devices</a></li>
+    <li><a href="#build-nights">Build Nights</a></li>
+    <li><a href="#sponsorship">Sponsorship</a></li>
+    <li><a href="#grant">Grant</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header style="background: linear-gradient(135deg, var(--deep) 0%, var(--forest) 55%, #1a6b3a 100%); color: white; padding: 4rem 0 3.5rem; position: relative; overflow: hidden;">
+  <div style="position:absolute;top:0;left:0;right:0;bottom:0;opacity:0.06;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+          <div style="background:var(--green);color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:0.75rem;padding:3px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;">DIYode Community Workshop</div>
+          <div style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);font-family:'Nunito',sans-serif;font-weight:700;font-size:0.75rem;padding:3px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;">Guelph, Ontario</div>
+        </div>
+        <h1 style="font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;line-height:1.05;letter-spacing:-1px;margin-bottom:0.6rem;">
+          CTRL<span style="color:var(--green);">+</span>Access
+        </h1>
+        <p style="font-size:clamp(1rem,2.5vw,1.3rem);font-weight:600;color:rgba(255,255,255,0.88);margin-bottom:0.4rem;font-family:'Nunito',sans-serif;">
+          Reducing the Disability Tax Through Community Manufacturing
+        </p>
+        <p style="font-size:0.92rem;color:rgba(255,255,255,0.65);max-width:560px;margin-bottom:2rem;font-weight:300;">
+          A volunteer-driven initiative 3D printing open-source assistive devices for people with disabilities in the Guelph community — in partnership with <a href="https://www.makersmakingchange.com/" target="_blank" style="color:var(--green);font-weight:600;">Makers Making Change</a>.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="https://github.com/kaitsulliv-svg/CTRL-Access" target="_blank" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;padding:0.5rem 1.2rem;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;transition:background 0.2s;display:flex;align-items:center;gap:0.4rem;">⚙ GitHub Repo</a>
+          <a href="https://diyode.com" target="_blank" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;padding:0.5rem 1.2rem;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;display:flex;align-items:center;gap:0.4rem;">🔧 DIYode.com</a>
+          <a href="https://www.guelphtoday.com/helpers/new-diyode-initiative-to-3d-print-assistive-devices-for-local-community-groups-12490661" target="_blank" style="background:var(--magenta);border:1px solid var(--magenta);color:white;padding:0.5rem 1.2rem;border-radius:8px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;display:flex;align-items:center;gap:0.4rem;">📰 Press Coverage</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:260px;">
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:1.2rem;text-align:center;backdrop-filter:blur(4px);">
+          <div style="font-size:2.4rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--green);line-height:1;">12</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;">Volunteers</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:1.2rem;text-align:center;backdrop-filter:blur(4px);">
+          <div style="font-size:2.4rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--green);line-height:1;">24</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;">Devices in Catalog</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:1.2rem;text-align:center;backdrop-filter:blur(4px);">
+          <div style="font-size:2.4rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--yellow);line-height:1;">0<span style="font-size:1.2rem;color:rgba(255,255,255,0.5)">/20</span></div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;">Devices Built</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:1.2rem;text-align:center;backdrop-filter:blur(4px);">
+          <div style="font-size:1.6rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--green);line-height:1;">$3K</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);font-weight:600;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;">Grant (CAD)</div>
+        </div>
+      </div>
+    </div>
+    <!-- Hero photo placeholder -->
+    <div style="margin-top:2.5rem;">
+      <div class="photo-placeholder" style="height:180px;background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.5);">
+        <div class="ph-icon">📸</div>
+        <div>[PHOTO: Build night in action — drop in real photo here]</div>
+        <div style="font-size:0.7rem;opacity:0.7;">Recommended: 1200×400px, landscape</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== QUICK LINKS ===== -->
+<section id="quick-links" style="background:var(--ivory);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">🔗</div>
+      <div>
+        <h2>Quick Links</h2>
+        <p>All monday.com boards, docs, and external resources in one place</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.2rem;">
+      <h3 style="font-family:'Nunito',sans-serif;font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--forest);margin-bottom:0.85rem;display:flex;align-items:center;gap:0.5rem;"><span style="display:inline-block;width:20px;height:2px;background:var(--green);"></span> monday.com Boards</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.85rem;">
+        <a href="https://ctrl-access-diyode.monday.com/boards/18422607785" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid var(--green);">
+          <span style="font-size:1.4rem;">📋</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Device Catalog</div><div style="font-size:0.72rem;color:#888;">24 devices</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/boards/18422455250" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid var(--green);">
+          <span style="font-size:1.4rem;">👥</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Volunteers</div><div style="font-size:0.72rem;color:#888;">12 active</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/boards/18422455247" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid var(--yellow);">
+          <span style="font-size:1.4rem;">💰</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Purchases</div><div style="font-size:0.72rem;color:#888;">Budget tracking</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/boards/18422014683" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid var(--forest);">
+          <span style="font-size:1.4rem;">🗺</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">High Level Plan</div><div style="font-size:0.72rem;color:#888;">Grant milestones</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/boards/18422455252" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid var(--magenta);">
+          <span style="font-size:1.4rem;">🔨</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Build Night Planner</div><div style="font-size:0.72rem;color:#888;">Schedule & tasks</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Nunito',sans-serif;font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--forest);margin-bottom:0.85rem;display:flex;align-items:center;gap:0.5rem;"><span style="display:inline-block;width:20px;height:2px;background:var(--green);"></span> monday.com Docs</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.85rem;">
+        <a href="https://ctrl-access-diyode.monday.com/docs/18422687043" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid #9c27b0;">
+          <span style="font-size:1.4rem;">🎨</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Brand Guidelines</div><div style="font-size:0.72rem;color:#888;">Colors, fonts, logo</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/docs/18422687089" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid #9c27b0;">
+          <span style="font-size:1.4rem;">📖</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Operations Manual</div><div style="font-size:0.72rem;color:#888;">How we run</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/docs/18422687147" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid #9c27b0;">
+          <span style="font-size:1.4rem;">🤝</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Sponsorship Package</div><div style="font-size:0.72rem;color:#888;">Partner deck</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/docs/18422687375" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid #9c27b0;">
+          <span style="font-size:1.4rem;">🙋</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Volunteer Onboarding</div><div style="font-size:0.72rem;color:#888;">New volunteer guide</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/docs/18422687380" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid #9c27b0;">
+          <span style="font-size:1.4rem;">📓</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Build Night Logbook</div><div style="font-size:0.72rem;color:#888;">Session records</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/docs/18422687374" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid #9c27b0;">
+          <span style="font-size:1.4rem;">⚡</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Quick Reference Card</div><div style="font-size:0.72rem;color:#888;">At-a-glance guide</div></div>
+        </a>
+        <a href="https://ctrl-access-diyode.monday.com/docs/18422687376" target="_blank" class="card" style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.1rem;text-decoration:none;border-left:4px solid #9c27b0;">
+          <span style="font-size:1.4rem;">🖨</span>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Device Build Guides</div><div style="font-size:0.72rem;color:#888;">Print instructions</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOLUNTEERS ===== -->
+<section id="volunteers" style="background:var(--white);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">👥</div>
+      <div>
+        <h2>Active Volunteers</h2>
+        <p>12 community members powering CTRL+Access — <a href="https://ctrl-access-diyode.monday.com/boards/18422455250" target="_blank">View full board ↗</a></p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;">
+
+      <!-- Kait Sullivan -->
+      <div class="card" style="border-top:4px solid var(--magenta);position:relative;">
+        <div style="position:absolute;top:1rem;right:1rem;"><span class="badge" style="background:var(--magenta);color:white;font-size:0.68rem;">Project Lead</span></div>
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),#a01545);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">KS</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Kait Sullivan</div><div style="font-size:0.78rem;color:#888;">Project Lead</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;margin-bottom:0.6rem;">Program director, grant management, community coordination</div>
+        <a href="mailto:kait@diyode.com" style="font-size:0.78rem;color:var(--forest);font-weight:600;">✉ kait@diyode.com</a>
+      </div>
+
+      <!-- Geoff Irving -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--green));display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">GI</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Geoff Irving</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;margin-bottom:0.6rem;">CAD & 3D Printing specialist — 35 years CAD experience, 6 printers</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;"><span class="badge badge-role">CAD</span><span class="badge badge-role">3D Print</span><span class="badge badge-role">Design</span></div>
+      </div>
+
+      <!-- Brian Bauman -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--green));display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">BB</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Brian Bauman</div><div style="font-size:0.78rem;color:#888;">Volunteer — Community</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;margin-bottom:0.6rem;">Community outreach, MMC member, local Guelph connections</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;"><span class="badge badge-role">Community</span><span class="badge badge-role">MMC Member</span></div>
+      </div>
+
+      <!-- Kass -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2e7d32,#66bb6a);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">K</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Kass</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;">Community volunteer</div>
+      </div>
+
+      <!-- Patrick -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1565c0,#42a5f5);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">P</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Patrick</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;margin-bottom:0.6rem;">DIYode Coordinator</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;"><span class="badge badge-role">DIYode Coord.</span></div>
+      </div>
+
+      <!-- Roo -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#6a1b9a,#ab47bc);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">R</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Roo</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;">Community volunteer</div>
+      </div>
+
+      <!-- Richard -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#e65100,#ff8a65);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">R</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Richard</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;">Community volunteer</div>
+      </div>
+
+      <!-- Gloria -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#880e4f,#f06292);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">G</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Gloria</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;margin-bottom:0.6rem;">Community Partnerships</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;"><span class="badge badge-role">Partnerships</span></div>
+      </div>
+
+      <!-- Randy -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#00695c,#4db6ac);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">R</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Randy</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;">Community volunteer</div>
+      </div>
+
+      <!-- Avaneesh -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1a237e,#5c6bc0);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">A</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Avaneesh</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;">Community volunteer</div>
+      </div>
+
+      <!-- Jason -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#37474f,#78909c);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">J</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Jason</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;">Community volunteer</div>
+      </div>
+
+      <!-- Heather -->
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;">
+          <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#b71c1c,#ef9a9a);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.1rem;flex-shrink:0;">H</div>
+          <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;color:var(--deep);">Heather</div><div style="font-size:0.78rem;color:#888;">Volunteer</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#555;">Community volunteer</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEVICE CATALOG ===== -->
+<section id="devices" style="background:var(--ivory);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">🖨</div>
+      <div>
+        <h2>Device Catalog</h2>
+        <p>23 open-source assistive devices — all printable in PLA — <a href="https://ctrl-access-diyode.monday.com/boards/18422607785" target="_blank">View full board ↗</a></p>
+      </div>
+    </div>
+
+    <!-- Filter buttons -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;" id="filter-btns">
+      <button onclick="filterDevices('all')" class="filter-btn active" data-cat="all" style="padding:5px 14px;border-radius:20px;border:2px solid var(--green);background:var(--green);color:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;">All (23)</button>
+      <button onclick="filterDevices('daily')" class="filter-btn" data-cat="daily" style="padding:5px 14px;border-radius:20px;border:2px solid #2e7d32;background:white;color:#2e7d32;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;">Daily Living (10)</button>
+      <button onclick="filterDevices('switch')" class="filter-btn" data-cat="switch" style="padding:5px 14px;border-radius:20px;border:2px solid #1565c0;background:white;color:#1565c0;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;">Switches (8)</button>
+      <button onclick="filterDevices('joystick')" class="filter-btn" data-cat="joystick" style="padding:5px 14px;border-radius:20px;border:2px solid #6a1b9a;background:white;color:#6a1b9a;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;">Joysticks (3)</button>
+      <button onclick="filterDevices('toy')" class="filter-btn" data-cat="toy" style="padding:5px 14px;border-radius:20px;border:2px solid #e65100;background:white;color:#e65100;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;">Toy/Game (1)</button>
+      <button onclick="filterDevices('mount')" class="filter-btn" data-cat="mount" style="padding:5px 14px;border-radius:20px;border:2px solid #880e4f;background:white;color:#880e4f;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;">Mounting (1)</button>
+    </div>
+
+    <div style="overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow);">
+      <table style="width:100%;border-collapse:collapse;background:white;font-size:0.83rem;" id="device-table">
+        <thead>
+          <tr style="background:var(--deep);color:white;">
+            <th style="padding:0.85rem 1rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Device</th>
+            <th style="padding:0.85rem 0.75rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Category</th>
+            <th style="padding:0.85rem 0.75rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Material</th>
+            <th style="padding:0.85rem 0.75rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Print Time</th>
+            <th style="padding:0.85rem 0.75rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Disability Focus</th>
+            <th style="padding:0.85rem 0.75rem;text-align:center;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Files</th>
+          </tr>
+        </thead>
+        <tbody id="device-tbody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+const devices = [
+  {name:"Key Turner",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"1 hr",focus:"Arthritis",gh:"https://github.com/makersmakingchange/Key-Turner"},
+  {name:"Ergonomic Pen Grip",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"4 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/Palm-Pen-Holder"},
+  {name:"Bottle Opener",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"3.5 hr",focus:"Arthritis",gh:"https://github.com/makersmakingchange/Bottle-Opener"},
+  {name:"Pop-Tab Popper",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"1 hr",focus:"Agility & Dexterity",gh:""},
+  {name:"Clothing Button Aid",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"1 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/Clothing-Button-Aid"},
+  {name:"Blister Pack Opener",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"1.5 hr",focus:"Arthritis",gh:"https://github.com/makersmakingchange/blister-pack-opener"},
+  {name:"Pill Splitter",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"1 hr",focus:"Arthritis",gh:"https://github.com/makersmakingchange/Pill-Splitter"},
+  {name:"Bottle Cap Opener",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"1 hr",focus:"Arthritis",gh:"https://github.com/makersmakingchange/Beverage_Can_Opener"},
+  {name:"Spoon Stabilizer",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"5 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/spoon-stabilizer-support"},
+  {name:"Reading Bar Flat",cat:"daily",catLabel:"Daily Living",mat:"PLA",time:"1 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/3D-printed-educational-devices-kit"},
+  {name:"Light Touch Switch",cat:"switch",catLabel:"Switch",mat:"PLA",time:"1.5 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/Light-Touch-Switch"},
+  {name:"MMC60 Assistive Switch",cat:"switch",catLabel:"Switch",mat:"PLA",time:"1.5 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/MMC60_Assistive_Switch"},
+  {name:"Adaptive Switch",cat:"switch",catLabel:"Switch",mat:"PLA+PETG",time:"2 hr",focus:"Agility & Dexterity",gh:""},
+  {name:"Palm-Press Switch",cat:"switch",catLabel:"Switch",mat:"PLA",time:"2 hr",focus:"Mobility",gh:""},
+  {name:"Interact Switch",cat:"switch",catLabel:"Switch",mat:"PLA",time:"2 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/Interact-Switch"},
+  {name:"Shrub Hub",cat:"switch",catLabel:"Switch",mat:"PLA",time:"2 hr",focus:"Agility & Dexterity",gh:"https://github.com/makersmakingchange/Shrub-Hub"},
+  {name:"Assistive Switches Kit",cat:"switch",catLabel:"Switch",mat:"PLA",time:"3.5 hr",focus:"Multiple",gh:"https://github.com/makersmakingchange/Assistive-Switches-Kit"},
+  {name:"3D Low-Tech Assistive Kit",cat:"switch",catLabel:"Switch",mat:"PLA",time:"8 hr",focus:"Multiple",gh:"https://github.com/makersmakingchange/3D-Printed-Low-Tech-Assistive-Devices-Kit"},
+  {name:"Oak Compact Joystick",cat:"joystick",catLabel:"Joystick",mat:"PLA",time:"8 hr",focus:"Gaming & Recreation",gh:"https://github.com/makersmakingchange/Oak-Compact-Joystick"},
+  {name:"Cedar Mini USB Joystick",cat:"joystick",catLabel:"Joystick",mat:"PLA",time:"4 hr",focus:"Gaming & Recreation",gh:"https://github.com/makersmakingchange/Cedar-Mini-USB-Joystick"},
+  {name:"LipSync",cat:"joystick",catLabel:"Joystick",mat:"PLA",time:"12 hr",focus:"Mobility",gh:"https://github.com/makersmakingchange/LipSync"},
+  {name:"Rumble Plate Dice Roller",cat:"toy",catLabel:"Toy/Game",mat:"PLA",time:"2.5 hr",focus:"Gaming & Recreation",gh:"https://github.com/makersmakingchange/Rumble-Plate-Dice-Roller"},
+  {name:"Connect Board",cat:"mount",catLabel:"Mounting",mat:"PLA",time:"3 hr",focus:"General",gh:"https://github.com/makersmakingchange/Connect_Board"},
+];
+const catBadge = {daily:"badge-daily",switch:"badge-switch",joystick:"badge-joystick",toy:"badge-toy",mount:"badge-mount",edu:"badge-edu"};
+function renderDevices(filter){
+  const tbody = document.getElementById('device-tbody');
+  const rows = devices.filter(d=>filter==='all'||d.cat===filter);
+  tbody.innerHTML = rows.map((d,i)=>`
+    <tr data-cat="${d.cat}" style="border-bottom:1px solid #f0f0f0;background:${i%2===0?'white':'#fafafa'};">
+      <td style="padding:0.75rem 1rem;font-family:'Nunito',sans-serif;font-weight:700;color:var(--deep);">${d.name}</td>
+      <td style="padding:0.75rem 0.75rem;"><span class="badge ${catBadge[d.cat]||'badge-role'}">${d.catLabel}</span></td>
+      <td style="padding:0.75rem 0.75rem;color:#555;">${d.mat}</td>
+      <td style="padding:0.75rem 0.75rem;color:#555;white-space:nowrap;">⏱ ${d.time}</td>
+      <td style="padding:0.75rem 0.75rem;color:#555;">${d.focus}</td>
+      <td style="padding:0.75rem 0.75rem;text-align:center;">${d.gh?`<a href="${d.gh}" target="_blank" style="background:var(--charcoal);color:white;padding:3px 10px;border-radius:6px;font-size:0.72rem;font-family:'Nunito',sans-serif;font-weight:700;white-space:nowrap;">⚙ GitHub</a>`:'<span style="color:#bbb;font-size:0.75rem;">—</span>'}</td>
+    </tr>`).join('');
+}
+function filterDevices(cat){
+  renderDevices(cat);
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    const active = b.dataset.cat===cat;
+    b.style.background = active?'var(--green)':'white';
+    b.style.color = active?'white':b.style.borderColor||'#333';
+  });
+}
+renderDevices('all');
+</script>
+
+<!-- ===== BUILD NIGHTS ===== -->
+<section id="build-nights" style="background:var(--white);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">🔨</div>
+      <div>
+        <h2>Build Night Schedule</h2>
+        <p>Hands-on printing & assembly sessions at DIYode — <a href="https://ctrl-access-diyode.monday.com/boards/18422455252" target="_blank">View planner ↗</a></p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;">
+      <div>
+        <div style="background:linear-gradient(135deg,#fff8e1,#fff3cd);border:2px solid var(--yellow);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.2rem;">
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
+            <span style="font-size:1.4rem;">📅</span>
+            <h3 style="font-family:'Nunito',sans-serif;font-size:1.05rem;color:#7a5c00;">Next Build Night</h3>
+          </div>
+          <p style="font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:0.4rem;">TBD — Check with Kait</p>
+          <p style="font-size:0.83rem;color:#666;">Contact <a href="mailto:kait@diyode.com" style="color:var(--forest);font-weight:600;">kait@diyode.com</a> for the next scheduled session.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--green);">
+          <h4 style="font-family:'Nunito',sans-serif;font-size:0.9rem;color:var(--deep);margin-bottom:0.6rem;">📍 Location</h4>
+          <p style="font-size:0.85rem;color:#555;margin-bottom:0.3rem;"><strong>DIYode Community Workshop</strong></p>
+          <p style="font-size:0.82rem;color:#777;">Guelph, Ontario, Canada</p>
+          <a href="https://diyode.com" target="_blank" style="font-size:0.78rem;color:var(--forest);font-weight:600;margin-top:0.5rem;display:inline-block;">🌐 diyode.com ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h4 style="font-family:'Nunito',sans-serif;font-size:0.9rem;color:var(--deep);margin-bottom:1rem;">🗓 What Happens at a Build Night</h4>
+          <div style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.8rem;flex-shrink:0;">1</div>
+              <div><div style="font-weight:600;font-size:0.85rem;color:var(--charcoal);">Device Selection</div><div style="font-size:0.78rem;color:#777;">Choose from catalog based on community requests</div></div>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.8rem;flex-shrink:0;">2</div>
+              <div><div style="font-weight:600;font-size:0.85rem;color:var(--charcoal);">Print & Assemble</div><div style="font-size:0.78rem;color:#777;">3D print parts, assemble, quality check</div></div>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.8rem;flex-shrink:0;">3</div>
+              <div><div style="font-weight:600;font-size:0.85rem;color:var(--charcoal);">Log & Distribute</div><div style="font-size:0.78rem;color:#777;">Record in logbook, connect with recipients</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;" class="photo-placeholder" style="height:120px;">
+          <div class="ph-icon">📸</div>
+          <div>[PHOTO: Volunteers at build night — drop in real photo here]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPONSORSHIP ===== -->
+<section id="sponsorship" style="background:var(--ivory);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">🤝</div>
+      <div>
+        <h2>Sponsorship Status</h2>
+        <p>Partner outreach and in-kind support tracking</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow);">
+      <table style="width:100%;border-collapse:collapse;background:white;font-size:0.85rem;">
+        <thead>
+          <tr style="background:var(--forest);color:white;">
+            <th style="padding:0.85rem 1.1rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Partner</th>
+            <th style="padding:0.85rem 0.85rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Status</th>
+            <th style="padding:0.85rem 0.85rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Support Type</th>
+            <th style="padding:0.85rem 0.85rem;text-align:left;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #f0f0f0;">
+            <td style="padding:0.9rem 1.1rem;font-family:'Nunito',sans-serif;font-weight:800;color:var(--deep);">PCBWay</td>
+            <td style="padding:0.9rem 0.85rem;"><span class="badge badge-status-discussion">💬 In Discussion</span></td>
+            <td style="padding:0.9rem 0.85rem;color:#555;">PCB Fabrication</td>
+            <td style="padding:0.9rem 0.85rem;color:#777;font-size:0.8rem;">PCB fabrication for adaptive switches</td>
+          </tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;">
+            <td style="padding:0.9rem 1.1rem;font-family:'Nunito',sans-serif;font-weight:800;color:var(--deep);">Snapmaker</td>
+            <td style="padding:0.9rem 0.85rem;"><span class="badge badge-status-active">✅ Purchased</span></td>
+            <td style="padding:0.9rem 0.85rem;color:#555;">3D Printer (U1)</td>
+            <td style="padding:0.9rem 0.85rem;color:#777;font-size:0.8rem;">Snapmaker U1 — $1,219.77 CAD (grant funded)</td>
+          </tr>
+          <tr style="border-bottom:1px solid #f0f0f0;">
+            <td style="padding:0.9rem 1.1rem;font-family:'Nunito',sans-serif;font-weight:800;color:var(--deep);">Autodesk</td>
+            <td style="padding:0.9rem 0.85rem;"><span class="badge badge-status-received">📬 Response Received</span></td>
+            <td style="padding:0.9rem 0.85rem;color:#555;">Software / Tech</td>
+            <td style="padding:0.9rem 0.85rem;color:#777;font-size:0.8rem;">Tech Impact Program — response received</td>
+          </tr>
+          <tr style="border-bottom:1px solid #f0f0f0;background:#fafafa;">
+            <td style="padding:0.9rem 1.1rem;font-family:'Nunito',sans-serif;font-weight:800;color:var(--deep);">LulzBot</td>
+            <td style="padding:0.9rem 0.85rem;"><span class="badge badge-status-open">🎫 Ticket Open</span></td>
+            <td style="padding:0.9rem 0.85rem;color:#555;">3D Printer</td>
+            <td style="padding:0.9rem 0.85rem;color:#777;font-size:0.8rem;">Ticket #65204 open</td>
+          </tr>
+          <tr>
+            <td style="padding:0.9rem 1.1rem;font-family:'Nunito',sans-serif;font-weight:800;color:var(--deep);">Filaments.ca (InkSmith)</td>
+            <td style="padding:0.9rem 0.85rem;"><span class="badge badge-status-sent">📤 Outreach Sent</span></td>
+            <td style="padding:0.9rem 0.85rem;color:#555;">Filament Supply</td>
+            <td style="padding:0.9rem 0.85rem;color:#777;font-size:0.8rem;">Awaiting response</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem;font-size:0.8rem;color:#888;font-style:italic;">* Sponsorship packages board currently empty — data above reflects known outreach status. <a href="https://ctrl-access-diyode.monday.com/docs/18422687147" target="_blank" style="color:var(--forest);">View Sponsorship Package doc ↗</a></p>
+  </div>
+</section>
+
+<!-- ===== GRANT PROGRESS ===== -->
+<section id="grant" style="background:var(--white);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">📊</div>
+      <div>
+        <h2>Grant Progress</h2>
+        <p>Tracking against $3,000 CAD grant goals — <a href="https://ctrl-access-diyode.monday.com/boards/18422014683" target="_blank">View milestones ↗</a></p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+      <div>
+        <div class="card" style="border-top:4px solid var(--green);">
+          <h3 style="font-family:'Nunito',sans-serif;font-size:1rem;color:var(--deep);margin-bottom:1.2rem;">🖨 Devices Built</h3>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Devices Completed</span><span style="color:var(--yellow);">0 / 20</span></div>
+            <div class="progress-track"><div class="progress-fill progress-yellow" style="width:0%;"></div></div>
+            <div style="font-size:0.75rem;color:#888;margin-top:4px;">0% complete — first build nights coming soon!</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;margin-top:1rem;">
+            <div style="text-align:center;padding:0.75rem;background:var(--ivory);border-radius:8px;">
+              <div style="font-size:1.6rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--yellow);">0</div>
+              <div style="font-size:0.7rem;color:#888;font-weight:600;">Built</div>
+            </div>
+            <div style="text-align:center;padding:0.75rem;background:var(--ivory);border-radius:8px;">
+              <div style="font-size:1.6rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--green);">20</div>
+              <div style="font-size:0.7rem;color:#888;font-weight:600;">Goal</div>
+            </div>
+            <div style="text-align:center;padding:0.75rem;background:var(--ivory);border-radius:8px;">
+              <div style="font-size:1.6rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--forest);">23</div>
+              <div style="font-size:0.7rem;color:#888;font-weight:600;">In Catalog</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="border-top:4px solid var(--yellow);">
+          <h3 style="font-family:'Nunito',sans-serif;font-size:1rem;color:var(--deep);margin-bottom:1.2rem;">💰 Budget Utilization</h3>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Grant Spent</span><span style="color:var(--forest);">$1,219.77 / $3,000 CAD</span></div>
+            <div class="progress-track"><div class="progress-fill progress-green" style="width:40.66%;">41%</div></div>
+            <div style="font-size:0.75rem;color:#888;margin-top:4px;">$1,780.23 CAD remaining</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;margin-top:1rem;">
+            <div style="text-align:center;padding:0.75rem;background:#fff8e1;border-radius:8px;border:1px solid #ffe082;">
+              <div style="font-size:1rem;font-weight:900;font-family:'Nunito',sans-serif;color:#b8860b;">$1,219</div>
+              <div style="font-size:0.7rem;color:#888;font-weight:600;">Spent</div>
+            </div>
+            <div style="text-align:center;padding:0.75rem;background:#e8f5e9;border-radius:8px;border:1px solid #a5d6a7;">
+              <div style="font-size:1rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--forest);">$1,780</div>
+              <div style="font-size:0.7rem;color:#888;font-weight:600;">Remaining</div>
+            </div>
+            <div style="text-align:center;padding:0.75rem;background:var(--ivory);border-radius:8px;">
+              <div style="font-size:1rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--deep);">$3,000</div>
+              <div style="font-size:0.7rem;color:#888;font-weight:600;">Total Grant</div>
+            </div>
+          </div>
+          <div style="margin-top:1rem;padding:0.75rem;background:#e8f5e9;border-radius:8px;border-left:3px solid var(--green);">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--forest);margin-bottom:2px;">Major Purchase</div>
+            <div style="font-size:0.78rem;color:#555;">Snapmaker U1 3D Printer — $1,219.77 CAD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESOURCES ===== -->
+<section id="resources" style="background:var(--ivory);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">📚</div>
+      <div>
+        <h2>Resources &amp; Brand Assets</h2>
+        <p>Documentation, external links, and community resources</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+      <div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--forest);margin-bottom:0.85rem;">External Resources</h3>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="https://github.com/kaitsulliv-svg/CTRL-Access" target="_blank" class="card" style="display:flex;align-items:center;gap:0.85rem;padding:0.9rem 1rem;text-decoration:none;border-left:4px solid var(--charcoal);">
+            <span style="font-size:1.3rem;">⚙</span>
+            <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">GitHub Repository</div><div style="font-size:0.72rem;color:#888;">kaitsulliv-svg/CTRL-Access</div></div>
+          </a>
+          <a href="https://www.makersmakingchange.com/" target="_blank" class="card" style="display:flex;align-items:center;gap:0.85rem;padding:0.9rem 1rem;text-decoration:none;border-left:4px solid var(--green);">
+            <span style="font-size:1.3rem;">♿</span>
+            <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Makers Making Change</div><div style="font-size:0.72rem;color:#888;">makersmakingchange.com</div></div>
+          </a>
+          <a href="https://diyode.com" target="_blank" class="card" style="display:flex;align-items:center;gap:0.85rem;padding:0.9rem 1rem;text-decoration:none;border-left:4px solid var(--forest);">
+            <span style="font-size:1.3rem;">🔧</span>
+            <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">DIYode Community Workshop</div><div style="font-size:0.72rem;color:#888;">diyode.com</div></div>
+          </a>
+          <a href="https://www.guelphtoday.com/helpers/new-diyode-initiative-to-3d-print-assistive-devices-for-local-community-groups-12490661" target="_blank" class="card" style="display:flex;align-items:center;gap:0.85rem;padding:0.9rem 1rem;text-decoration:none;border-left:4px solid var(--magenta);">
+            <span style="font-size:1.3rem;">📰</span>
+            <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.88rem;color:var(--deep);">Guelph Today Press Coverage</div><div style="font-size:0.72rem;color:#888;">guelphtoday.com</div></div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--forest);margin-bottom:0.85rem;">Brand Colors</h3>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;margin-bottom:1.2rem;">
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#449E48;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#449E48</div><div style="font-size:0.6rem;color:#888;">Primary Green</div></div>
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#005028;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#005028</div><div style="font-size:0.6rem;color:#888;">Forest Green</div></div>
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#024E27;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#024E27</div><div style="font-size:0.6rem;color:#888;">Deep Green</div></div>
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#2D2D2D;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#2D2D2D</div><div style="font-size:0.6rem;color:#888;">Charcoal</div></div>
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#E7E8EA;border:1px solid #ddd;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#E7E8EA</div><div style="font-size:0.6rem;color:#888;">Ivory</div></div>
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#D61C5D;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#D61C5D</div><div style="font-size:0.6rem;color:#888;">Magenta</div></div>
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#D4A017;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#D4A017</div><div style="font-size:0.6rem;color:#888;">Safety Yellow</div></div>
+          <div style="text-align:center;"><div style="height:40px;border-radius:8px;background:#FFFFFF;border:1px solid #ddd;margin-bottom:4px;"></div><div style="font-size:0.65rem;color:#555;font-weight:600;">#FFFFFF</div><div style="font-size:0.6rem;color:#888;">White</div></div>
+        </div>
+        <div style="padding:0.85rem;background:white;border-radius:8px;border:1px solid #e0e0e0;">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--deep);margin-bottom:4px;">Typography</div>
+          <div style="font-size:0.78rem;color:#555;"><span style="font-family:'Nunito',sans-serif;font-weight:800;">Nunito</span> — Headers &amp; UI (Gotham Rounded substitute)</div>
+          <div style="font-size:0.78rem;color:#555;margin-top:2px;"><span style="font-family:'Roboto',sans-serif;">Roboto</span> — Body text</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" style="background:var(--white);padding:3rem 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="icon">📬</div>
+      <div>
+        <h2>Contact Directory</h2>
+        <p>Key people to reach for CTRL+Access</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;">
+      <div class="card" style="border-left:5px solid var(--magenta);display:flex;gap:1rem;align-items:flex-start;">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),#a01545);display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.2rem;flex-shrink:0;">KS</div>
+        <div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;color:var(--deep);">Kait Sullivan</div>
+          <div style="font-size:0.8rem;color:var(--magenta);font-weight:700;margin-bottom:0.4rem;">Project Lead</div>
+          <div style="font-size:0.82rem;color:#555;margin-bottom:0.5rem;">Program director, grant management, volunteer coordination, community partnerships</div>
+          <a href="mailto:kait@diyode.com" style="display:inline-flex;align-items:center;gap:0.4rem;background:var(--deep);color:white;padding:4px 12px;border-radius:6px;font-size:0.78rem;font-family:'Nunito',sans-serif;font-weight:700;">✉ kait@diyode.com</a>
+        </div>
+      </div>
+      <div class="card" style="border-left:5px solid var(--green);display:flex;gap:1rem;align-items:flex-start;">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--green));display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.2rem;flex-shrink:0;">GI</div>
+        <div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;color:var(--deep);">Geoff Irving</div>
+          <div style="font-size:0.8rem;color:var(--forest);font-weight:700;margin-bottom:0.4rem;">Volunteer — CAD &amp; 3D Print</div>
+          <div style="font-size:0.82rem;color:#555;margin-bottom:0.5rem;">35 years CAD experience, 6 3D printers — primary technical resource for device design and printing</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;"><span class="badge badge-role">CAD Expert</span><span class="badge badge-role">6 Printers</span></div>
+        </div>
+      </div>
+      <div class="card" style="border-left:5px solid var(--green);display:flex;gap:1rem;align-items:flex-start;">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--green));display:flex;align-items:center;justify-content:center;color:white;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.2rem;flex-shrink:0;">BB</div>
+        <div>
+          <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;color:var(--deep);">Brian Bauman</div>
+          <div style="font-size:0.8rem;color:var(--forest);font-weight:700;margin-bottom:0.4rem;">Volunteer — Community</div>
+          <div style="font-size:0.82rem;color:#555;margin-bottom:0.5rem;">MMC member, local Guelph community connections, outreach and recipient coordination</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;"><span class="badge badge-role">MMC Member</span><span class="badge badge-role">Guelph Local</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:var(--deep);color:rgba(255,255,255,0.8);padding:2.5rem 0 1.5rem;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:2rem;">
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:1.4rem;color:white;margin-bottom:0.5rem;"><span style="color:var(--green);">CTRL</span>+Access</div>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);max-width:320px;line-height:1.6;margin-bottom:0.75rem;">Reducing the Disability Tax Through Community Manufacturing. A volunteer-driven initiative of DIYode Community Workshop, Guelph, Ontario.</p>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="https://github.com/kaitsulliv-svg/CTRL-Access" target="_blank" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);padding:4px 10px;border-radius:6px;font-size:0.75rem;font-family:'Nunito',sans-serif;font-weight:700;">GitHub</a>
+          <a href="https://diyode.com" target="_blank" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);padding:4px 10px;border-radius:6px;font-size:0.75rem;font-family:'Nunito',sans-serif;font-weight:700;">DIYode</a>
+          <a href="https://www.makersmakingchange.com/" target="_blank" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);padding:4px 10px;border-radius:6px;font-size:0.75rem;font-family:'Nunito',sans-serif;font-weight:700;">MMC</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:0.75rem;">Quick Nav</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.4rem;">
+          <li><a href="#volunteers" style="color:rgba(255,255,255,0.65);font-size:0.82rem;">Volunteers</a></li>
+          <li><a href="#devices" style="color:rgba(255,255,255,0.65);font-size:0.82rem;">Device Catalog</a></li>
+          <li><a href="#build-nights" style="color:rgba(255,255,255,0.65);font-size:0.82rem;">Build Nights</a></li>
+          <li><a href="#sponsorship" style="color:rgba(255,255,255,0.65);font-size:0.82rem;">Sponsorship</a></li>
+          <li><a href="#grant" style="color:rgba(255,255,255,0.65);font-size:0.82rem;">Grant Progress</a></li>
+          <li><a href="#resources" style="color:rgba(255,255,255,0.65);font-size:0.82rem;">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:0.75rem;">Contact</div>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin-bottom:0.3rem;">Kait Sullivan</p>
+        <a href="mailto:kait@diyode.com" style="color:var(--green);font-size:0.82rem;font-weight:600;">kait@diyode.com</a>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,0.45);margin-top:0.75rem;">DIYode Community Workshop<br>Guelph, Ontario, Canada</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.4);">© 2025 CTRL+Access — DIYode Community Workshop. Open-source assistive technology for all.</p>
+      <p style="font-size:0.72rem;color:rgba(255,255,255,0.3);">Dashboard generated July 2025 · Powered by monday.com</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

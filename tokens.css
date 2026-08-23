@@ -1,0 +1,81 @@
+/* ============================================================
+   CTRL+Access brand tokens
+   Design • Build • Include
+   DIYode Community Workshop, Guelph, Ontario
+   ============================================================ */
+
+:root {
+  /* Core palette */
+  --cta-forest:       #024E27;  /* primary */
+  --cta-diyode-green: #459B46;  /* secondary */
+  --cta-charcoal:     #414042;  /* body text */
+  --cta-ivory:        #E7E8EA;  /* backgrounds */
+  --cta-white:        #FFFFFF;
+
+  /* Accent, use sparingly */
+  --cta-magenta:      #D91B5D;
+
+  /* Functional. These carry meaning, do not use decoratively */
+  --cta-safety-yellow: #D8A928;  /* warning, in progress */
+  --cta-safety-red:    #C82027;  /* error, QA hold, stop */
+
+  /* Derived tints */
+  --cta-forest-08:  rgba(2, 78, 39, 0.08);
+  --cta-forest-16:  rgba(2, 78, 39, 0.16);
+  --cta-green-10:   rgba(69, 155, 70, 0.10);
+  --cta-border:     rgba(65, 64, 66, 0.14);
+
+  /* Type
+     Gotham Rounded is licensed and must be installed locally.
+     Quicksand is the free fallback and is what ships on the web. */
+  --cta-font-display: "Gotham Rounded", "Quicksand", system-ui, sans-serif;
+  --cta-font-ui:      "Gotham Rounded Book", "Quicksand", system-ui, sans-serif;
+  --cta-font-body:    "Roboto Slab", Georgia, serif;
+
+  /* Scale */
+  --cta-radius:     10px;
+  --cta-radius-lg:  16px;
+  --cta-shadow:     0 1px 3px rgba(65,64,66,0.10), 0 6px 20px rgba(65,64,66,0.06);
+  --cta-space:      1rem;
+}
+
+/* Minimal base, opt in by adding class="cta" to a wrapper */
+.cta {
+  font-family: var(--cta-font-body);
+  color: var(--cta-charcoal);
+  background: var(--cta-white);
+  line-height: 1.6;
+}
+.cta h1, .cta h2, .cta h3, .cta h4 {
+  font-family: var(--cta-font-display);
+  color: var(--cta-forest);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cta a { color: var(--cta-diyode-green); }
+.cta .tagline {
+  font-family: var(--cta-font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cta-diyode-green);
+  font-size: 0.75rem;
+}
+.cta .card {
+  background: var(--cta-white);
+  border: 1px solid var(--cta-border);
+  border-radius: var(--cta-radius);
+  box-shadow: var(--cta-shadow);
+  padding: 1.25rem;
+}
+.cta .pill {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-family: var(--cta-font-ui); font-size: 0.72rem; font-weight: 600;
+}
+.cta .pill-ok   { background: var(--cta-green-10);  color: var(--cta-forest); }
+.cta .pill-warn { background: #FBF3DC;              color: #8A6A10; }
+.cta .pill-stop { background: #FBE4E5;              color: var(--cta-safety-red); }
+
+@media print {
+  .cta { background: #fff; }
+  .cta .card { box-shadow: none; }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Hub & Command Center</title>
+    <style>
+        :root {
+            --primary: #1A365D;
+            --accent: #00B4D8;
+            --bg: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text: #2D3748;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--accent);
+        }
+        .card h3 { margin-top: 0; color: var(--primary); }
+        .card a {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .card a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Master Control Hub</h1>
+        <p>Offline Master Application Directory & Command Center</p>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Script Hub</h3>
+            <p>Access core HTML interactive modules and operations tools.</p>
+            <a href="modules/script_hub.html">Open Script Hub &rarr;</a>
+        </div>
+        <div class="card">
+            <h3>Device Library & QA</h3>
+            <p>Review hardware build guides, logbooks, and QA procedures.</p>
+            <a href="modules/device_library.html">Open Library &rarr;</a>
+        </div>
+        <div class="card">
+            <h3>Operations & Budget</h3>
+            <p>Sponsorship details, financial data, and printable materials.</p>
+            <a href="modules/budget.html">Open Budget &rarr;</a>
+        </div>
+    </div>
+
+</body>
+</html>
